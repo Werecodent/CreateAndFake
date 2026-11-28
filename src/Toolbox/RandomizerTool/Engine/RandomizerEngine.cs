@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using Werecodent.CreateAndFake.Design;
 using Werecodent.CreateAndFake.Design.Exceptions;
@@ -35,6 +36,7 @@ public sealed class RandomizerEngine : ToolEngine<ICreateHint>, IRandomizerEngin
 
     /// <param name="chainer">Handles callback behavior for child values.</param>
     /// <inheritdoc cref="IRandomizer.Inject"/>
+    [ExcludeFromCodeCoverage] // Issue with generated loop code.
     public object Inject(Type type, IEnumerable<object?>? values, IRandomizerChainer chainer)
     {
         ArgumentGuard.ThrowIfNull(type);

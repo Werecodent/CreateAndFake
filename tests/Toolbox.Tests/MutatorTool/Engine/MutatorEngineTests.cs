@@ -69,8 +69,9 @@ public sealed class MutatorEngineTests : AutoTester<MutatorEngine>
     }
 
     [Theory, RandomData]
-    internal static void VariantOf_SkipsAsyncValues(Task<int> value)
+    internal static async Task VariantOf_SkipsAsyncValues(Task<int> value)
     {
+        Tools.Mutator.VariantOf([await value]).Assert().IsNotNull();
         Tools.Mutator.VariantOf([value]).Assert().IsNotNull();
     }
 
