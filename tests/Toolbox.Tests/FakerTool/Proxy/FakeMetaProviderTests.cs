@@ -1,6 +1,7 @@
 ﻿using System.Reflection;
 using Werecodent.CreateAndFake.Design.Exceptions;
 using Werecodent.CreateAndFake.FakerTool.Proxy;
+using Werecodent.CreateAndFake.Samples.DoubleValue;
 
 namespace Werecodent.CreateAndFake.Tests.FakerTool.Proxy;
 
@@ -128,5 +129,12 @@ public sealed class FakeMetaProviderTests : AutoTester<FakeMetaProvider>
         provider
             .Assert(p => p.CallVoid(new object(), method, [], []))
             .Throws<MissingMethodException>();
+    }
+
+    [Theory, RandomData]
+    internal static void CallBase_InterfaceMissing([Stub] IReadableHolder<string, string> sample)
+    {
+        sample.Value.SetupReturn(Behavior.Base<string>());
+        sample.Assert(x => x.Value).Throws<MissingMethodException>();
     }
 }
