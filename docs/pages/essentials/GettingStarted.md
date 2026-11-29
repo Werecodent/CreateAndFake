@@ -9,7 +9,7 @@ Text.
 Text.
 
 > [!TIP]
-> It is highly recommended to always add an [AssemblyTester](~/docs/automation/AssemblyTester.md) instance in a test assembly.
+> It is highly recommended to always add an [AssemblyTester](~/pages/automation/AssemblyTester.md) instance in a test assembly.
 
 ## Old
 

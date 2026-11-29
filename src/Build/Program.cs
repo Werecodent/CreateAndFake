@@ -28,8 +28,8 @@ internal static class Program
         Target("coverage", dependsOn: ["compile"], CoverageAsync);
         Target("pack", dependsOn: ["compile"], PackAsync);
         Target("debugCrash", dependsOn: ["compile"], DebugCrashAsync);
-        Target("buildSite", BuildSiteAsync);
-        Target("serveSite", dependsOn: ["buildSite"], ServeSiteAsync);
+        Target("buildDocs", BuildDocsAsync);
+        Target("serveDocs", dependsOn: ["buildDocs"], ServeDocsAsync);
         return RunTargetsAndExitAsync(args);
     }
 
@@ -73,9 +73,9 @@ internal static class Program
 
     /// <summary>Builds the documentation and site.</summary>
     /// <returns>A <see cref="Task"/> that represents the asynchronous operation.</returns>
-    private static async Task BuildSiteAsync()
+    private static async Task BuildDocsAsync()
     {
-        string siteDir = Path.Combine(_ArtifactDir, "site");
+        string siteDir = Path.Combine(_ArtifactDir, "docs");
         string apiDir = Path.Combine(_ArtifactDir, "api");
         EnsureEmpty(siteDir);
         EnsureEmpty(apiDir);
@@ -87,18 +87,18 @@ internal static class Program
 
         await RunAsync(
                 $"{_ToolsDir}/docfx",
-                "metadata site/docfx.json --property \"TargetFramework=net10.0;Configuration=Release\""
+                "metadata docs/docfx.json --property \"TargetFramework=net10.0;Configuration=Release\""
             )
             .ConfigureAwait(false);
 
-        await RunAsync($"{_ToolsDir}/docfx", "build site/docfx.json").ConfigureAwait(false);
+        await RunAsync($"{_ToolsDir}/docfx", "build docs/docfx.json").ConfigureAwait(false);
     }
 
     /// <summary>Builds the documentation and site.</summary>
     /// <returns>A <see cref="Task"/> that represents the asynchronous operation.</returns>
-    private static Task ServeSiteAsync()
+    private static Task ServeDocsAsync()
     {
-        string siteDir = Path.Combine(_ArtifactDir, "site");
+        string siteDir = Path.Combine(_ArtifactDir, "docs");
 
         return RunAsync($"{_ToolsDir}/docfx", $"serve {siteDir}");
     }

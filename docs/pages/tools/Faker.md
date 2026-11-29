@@ -20,7 +20,7 @@ Options: <xref:Werecodent.CreateAndFake.FakerTool.FakerOptions>
 > * <xref:Werecodent.CreateAndFake.FakerTool.Fake`1> - ...
 > * <xref:Werecodent.CreateAndFake.FakerTool.Injected`1> - ...
 
-As a hint based tool, <xref:Werecodent.CreateAndFake.FakerTool.Faker> behavior provides customization via implementing an <xref:Werecodent.CreateAndFake.FakerTool.Engine.IFakeHint> class. With the default configuration, all found hints in the test assembly are loaded into the tool.
+As a hint based tool, <xref:Werecodent.CreateAndFake.FakerTool.Faker> behavior is customizable via implementing an <xref:Werecodent.CreateAndFake.FakerTool.Engine.IFakeHint> class. With the default configuration, all found hints in the test assembly are loaded into the tool.
 
 > [!NOTE]
-> Faking has a dedicated documentation page here: [Fakes & Stubs & Mocks](~/docs/essentials/FakesStubsMocks.md)
+> Faking has a dedicated documentation page here: [Fakes & Stubs & Mocks](~/pages/essentials/FakesStubsMocks.md)

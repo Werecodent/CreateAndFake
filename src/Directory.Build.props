@@ -40,11 +40,11 @@
 
   <!-- Extra files. -->
   <ItemGroup>
-    <None Include="$(MSBuildThisFileDirectory)..\site\docs\other\PackageReadme.md">
+    <None Include="$(MSBuildThisFileDirectory)..\docs\pages\other\PackageReadme.md">
       <Pack>true</Pack>
       <PackagePath></PackagePath>
     </None>
-    <None Include="$(MSBuildThisFileDirectory)..\site\images\PackageIcon.png">
+    <None Include="$(MSBuildThisFileDirectory)..\docs\images\PackageIcon.png">
       <Pack>true</Pack>
       <PackagePath></PackagePath>
     </None>

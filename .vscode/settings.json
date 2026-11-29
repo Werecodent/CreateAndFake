@@ -108,7 +108,7 @@
         "**/var/folders/",
         ".vscode/",
         "artifacts/",
-        "site/template/",
+        "docs/template/",
         "src/Design/Data/",
         ".editorconfig",
         ".gitignore",

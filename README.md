@@ -1,4 +1,4 @@
-# <img src="site/images/CreateAndFakeLogo.svg" height=24px title="Logo" alt="" /> Create & Fake
+# <img src="docs/images/CreateAndFakeLogo.svg" height=24px title="Logo" alt="" /> Create & Fake
 
 [![[NuGet]](https://img.shields.io/nuget/v/CreateAndFake?logo=nuget)](https://www.nuget.org/packages/CreateAndFake)
 [![[Build]](https://github.com/Werecodent/CreateAndFake/actions/workflows/integration.yml/badge.svg?branch=main)](https://github.com/Werecodent/CreateAndFake/actions/workflows/integration.yml)
@@ -76,7 +76,7 @@ A key benefit of the library is in how the tools are logically integrated with e
 
 Visit the [documentation site](https://werecodent.github.io/CreateAndFake/) for more information and how to get started.
 
-A local site can be built from the source code using the terminal command "./build/run.sh serveSite".
+A local site can be built from the source code using the terminal command "./build/run.sh serveDocs".
 
 ## Sponsors
 

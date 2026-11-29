@@ -15,7 +15,7 @@ Options: <xref:Werecodent.CreateAndFake.TesterTool.TesterOptions>
 > * <xref:Werecodent.CreateAndFake.TesterTool.BaseAutoTester> - Automation implementation to be inherited by test frameworks.
 
 > [!NOTE]
-> Automated testing has a dedicated documentation pages here: [AssemblyTester](~/docs/automation/AssemblyTester.md) & [AutoTester](~/docs/automation/AutoTester.md)
+> Automated testing has a dedicated documentation pages here: [AssemblyTester](~/pages/automation/AssemblyTester.md) & [AutoTester](~/pages/automation/AutoTester.md)
 
 ## Example
 

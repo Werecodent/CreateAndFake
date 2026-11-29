@@ -18,7 +18,7 @@ Options: <xref:Werecodent.CreateAndFake.ValuerTool.ValuerOptions>
 > * <xref:Werecodent.CreateAndFake.ValuerTool.IValuerEquatable> - ...
 > * <xref:Werecodent.CreateAndFake.Design.Comparisons.IValueEquatable> - ...
 
-As a hint based tool, <xref:Werecodent.CreateAndFake.ValuerTool.Valuer> behavior provides customization via implementing an <xref:Werecodent.CreateAndFake.ValuerTool.Engine.ICompareHint> class. With the default configuration, all found hints in the test assembly are loaded into the tool.
+As a hint based tool, <xref:Werecodent.CreateAndFake.ValuerTool.Valuer> behavior is customizable via implementing an <xref:Werecodent.CreateAndFake.ValuerTool.Engine.ICompareHint> class. With the default configuration, all found hints in the test assembly are loaded into the tool.
 
 > [!TIP]
 > It is recommended to use the `Asserter` tool to test value equality, as it provides detailed failure messages to help debug. Only when the comparison result shouldn't end with a test failure should the `Valuer` be used to compare values.

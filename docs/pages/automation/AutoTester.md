@@ -60,4 +60,4 @@ Verifies the <xref:System.Type> can be used freely with the `Create & Fake` tool
 
 ### - Tester_Debug_ToString()
 
-Calls `.ToString().Assert().Debug()` on a randomized instance if possible. See the debug topic in [Asserter](~/docs/tools/Asserter.md#debug-tests) for more details.
+Calls `.ToString().Assert().Debug()` on a randomized instance if possible. See the debug topic in [Asserter](~/pages/tools/Asserter.md#debug-tests) for more details.

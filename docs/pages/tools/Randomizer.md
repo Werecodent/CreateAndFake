@@ -14,7 +14,7 @@ Options: <xref:Werecodent.CreateAndFake.RandomizerTool.RandomizerOptions>
 > * <xref:Werecodent.CreateAndFake.RandomizerTool.Engine.CreatePriority> - Values specifying running order for dynamically loaded hints.
 > * <xref:Werecodent.CreateAndFake.RandomizerTool.GenericResolver> - ...
 
-As a hint based tool, <xref:Werecodent.CreateAndFake.RandomizerTool.Randomizer> behavior provides customization via implementing an <xref:Werecodent.CreateAndFake.RandomizerTool.Engine.ICreateHint> class. With the default configuration, all found hints in the test assembly are loaded into the tool.
+As a hint based tool, <xref:Werecodent.CreateAndFake.RandomizerTool.Randomizer> behavior is customizable via implementing an <xref:Werecodent.CreateAndFake.RandomizerTool.Engine.ICreateHint> class. With the default configuration, all found hints in the test assembly are loaded into the tool.
 
 ## Example
 

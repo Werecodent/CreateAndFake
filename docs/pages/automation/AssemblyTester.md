@@ -33,7 +33,7 @@ Each test is outlined below with helpful information.
 
 ### - Tester_VerifyTestSettingsConfig_Default()
 
-Ensures a `testsettings.json` file is created and has no invalid values. See [Configuration](~/docs/introduction/Configuration.md) for more details. Highly recommended to not disable.
+Ensures a `testsettings.json` file is created and has no invalid values. See [Configuration](~/pages/introduction/Configuration.md) for more details. Highly recommended to not disable.
 
 > [!TIP]
 > Add a test calling `VerifyTestSettingsConfigImplementation` for each `testsettings.{environment}.json` you're using!
@@ -55,7 +55,7 @@ Enforces every test method starts with an appropriate `{target}_` prefix. Disabl
 
 ### - Tester_VerifyAllToStrings()
 
-Randomizes all found code classes and converts each one to a <xref:System.String> in a `Debug()` assertion. See the debug topic in [Asserter](~/docs/tools/Asserter.md#debug-tests) for more details. Disable if this behavior is not wanted.
+Randomizes all found code classes and converts each one to a <xref:System.String> in a `Debug()` assertion. See the debug topic in [Asserter](~/pages/tools/Asserter.md#debug-tests) for more details. Disable if this behavior is not wanted.
 
 ### - Tester_ValidateAutoTesterInstances()
 

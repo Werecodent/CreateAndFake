@@ -12,7 +12,7 @@ Options: <xref:Werecodent.CreateAndFake.AsserterTool.AsserterOptions>
 > 
 > * <xref:Werecodent.CreateAndFake.AsserterTool.AssertException> - <xref:System.Exception> <xref:System.Type> used for all failed assertions.
 
-Behavior should be customized via the dependent tools. See the [Valuer](~/docs/tools/Valuer.md) and [Extractor](~/docs/tools/Extractor.md) documentation.
+Behavior should be customized via the dependent tools. See the [Valuer](~/pages/tools/Valuer.md) and [Extractor](~/pages/tools/Extractor.md) documentation.
 
 ## Debug Tests
 

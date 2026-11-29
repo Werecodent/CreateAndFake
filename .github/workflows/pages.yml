@@ -33,13 +33,13 @@ jobs:
         uses: actions/configure-pages@v6
       
       - name: Build Site
-        run: ./build/run.sh buildSite
+        run: ./build/run.sh buildDocs
         shell: bash
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: ./artifacts/site
+          path: ./artifacts/docs
 
   deploy:
     needs: build
