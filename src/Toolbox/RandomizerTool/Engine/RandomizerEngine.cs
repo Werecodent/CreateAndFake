@@ -36,7 +36,7 @@ public sealed class RandomizerEngine : ToolEngine<ICreateHint>, IRandomizerEngin
 
     /// <param name="chainer">Handles callback behavior for child values.</param>
     /// <inheritdoc cref="IRandomizer.Inject"/>
-    [ExcludeFromCodeCoverage] // Issue with generated loop code.
+    [ExcludeFromCodeCoverage] // Generated loop code can only be partially covered.
     public object Inject(Type type, IEnumerable<object?>? values, IRandomizerChainer chainer)
     {
         ArgumentGuard.ThrowIfNull(type);

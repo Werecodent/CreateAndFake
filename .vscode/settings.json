@@ -3,7 +3,7 @@
     "dotnet.formatting.organizeImportsOnFormat": true,
     "dotnet.testWindow.skipTargetFrameworkCompatibilityCheck": true,
     "dotnet.unitTests.runSettingsPath": "./tests/TestSettings.runsettings",
-    "dotnet.defaultSolution": "CreateAndFakeCode.slnx",
+    "dotnet.defaultSolution": "CreateAndFake.slnx",
     "git.enableSmartCommit": true,
     "git.enableCommitSigning": true,
     "editor.formatOnSave": true,

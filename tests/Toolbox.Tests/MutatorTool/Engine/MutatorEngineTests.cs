@@ -75,6 +75,12 @@ public sealed class MutatorEngineTests : AutoTester<MutatorEngine>
     }
 
     [Fact]
+    internal static void VariantOf_NullSafe()
+    {
+        Tools.Mutator.VariantOf<object>([null]).Assert().IsNotNull();
+    }
+
+    [Fact]
     internal static void VariantOf_EmptyWorks()
     {
         Tools.Mutator.VariantOf<object>([]).Assert().IsNotNull();
