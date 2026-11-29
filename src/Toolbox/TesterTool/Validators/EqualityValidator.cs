@@ -30,7 +30,7 @@ internal sealed class EqualityValidator(TesterOptions options)
 
     /// <param name="mustIncludeAllValues">If all members must be included in equality comparisons.</param>
     /// <inheritdoc cref="ITester.VerifyValueEqualityAsync(Type,CancellationToken,TesterMod)"/>
-    private Task VerifyValueEqualityAsync(
+    private async Task VerifyValueEqualityAsync(
         Type type,
         bool mustIncludeAllValues,
         CancellationToken canceler
@@ -39,88 +39,122 @@ internal sealed class EqualityValidator(TesterOptions options)
         ArgumentGuard.ThrowIfNull(type);
 
         TypeDescriber describer = TypeDescriber.For(type);
+        bool foundComparisonMethod = false;
 
         if (describer.Inherits<IValuerAsyncComparable>())
         {
+            foundComparisonMethod = true;
+
             IValuerAsyncComparable x = (IValuerAsyncComparable)Options.Randomizer.Create(type);
             IValuerAsyncComparable y = Options.Duplicator.Copy(x);
-            return VerifyValueEqualityAsync(
-                describer,
-                x,
-                y,
-                async z =>
-                    (
-                        await AsyncSeriesHelper
-                            .ToListAsync(
-                                x.CompareAsync(z, Options.Valuer, canceler),
-                                Options.Design.IterationLimit,
-                                canceler
-                            )
-                            .ConfigureAwait(false)
-                    ).Count == 0,
-                async z =>
-                    (
-                        await AsyncSeriesHelper
-                            .ToListAsync(
-                                y.CompareAsync(z, Options.Valuer, canceler),
-                                Options.Design.IterationLimit,
-                                canceler
-                            )
-                            .ConfigureAwait(false)
-                    ).Count == 0,
-                () => x.GetValueHashAsync(Options.Valuer, canceler),
-                () => y.GetValueHashAsync(Options.Valuer, canceler),
-                mustIncludeAllValues,
-                canceler
-            );
+            await VerifyValueEqualityAsync(
+                    describer,
+                    x,
+                    y,
+                    async z =>
+                        (
+                            await AsyncSeriesHelper
+                                .ToListAsync(
+                                    x.CompareAsync(z, Options.Valuer, canceler),
+                                    Options.Design.IterationLimit,
+                                    canceler
+                                )
+                                .ConfigureAwait(false)
+                        ).Count == 0,
+                    async z =>
+                        (
+                            await AsyncSeriesHelper
+                                .ToListAsync(
+                                    y.CompareAsync(z, Options.Valuer, canceler),
+                                    Options.Design.IterationLimit,
+                                    canceler
+                                )
+                                .ConfigureAwait(false)
+                        ).Count == 0,
+                    () => x.GetValueHashAsync(Options.Valuer, canceler),
+                    () => y.GetValueHashAsync(Options.Valuer, canceler),
+                    mustIncludeAllValues,
+                    canceler
+                )
+                .ConfigureAwait(false);
         }
-        else if (describer.Inherits<IValuerEquatable>())
+
+        if (describer.Inherits<IValuerEquatable>())
         {
+            foundComparisonMethod = true;
+
             IValuerEquatable x = (IValuerEquatable)Options.Randomizer.Create(type);
             IValuerEquatable y = Options.Duplicator.Copy(x);
-            return VerifyValueEqualityAsync(
-                describer,
-                x,
-                y,
-                z => Task.FromResult(x.ValuesEqual(z, Options.Valuer)),
-                z => Task.FromResult(y.ValuesEqual(z, Options.Valuer)),
-                () => Task.FromResult(x.GetValueHash(Options.Valuer)),
-                () => Task.FromResult(y.GetValueHash(Options.Valuer)),
-                mustIncludeAllValues,
-                canceler
-            );
+            await VerifyValueEqualityAsync(
+                    describer,
+                    x,
+                    y,
+                    z => Task.FromResult(x.ValuesEqual(z, Options.Valuer)),
+                    z => Task.FromResult(y.ValuesEqual(z, Options.Valuer)),
+                    () => Task.FromResult(x.GetValueHash(Options.Valuer)),
+                    () => Task.FromResult(y.GetValueHash(Options.Valuer)),
+                    mustIncludeAllValues,
+                    canceler
+                )
+                .ConfigureAwait(false);
         }
-        else if (describer.Inherits<IValueEquatable>())
+
+        if (describer.Inherits<IAsyncValueEquatable>())
         {
+            foundComparisonMethod = true;
+
+            IAsyncValueEquatable x = (IAsyncValueEquatable)Options.Randomizer.Create(type);
+            IAsyncValueEquatable y = Options.Duplicator.Copy(x);
+            await VerifyValueEqualityAsync(
+                    describer,
+                    x,
+                    y,
+                    z => x.ValuesEqualAsync(z, canceler),
+                    z => y.ValuesEqualAsync(z, canceler),
+                    () => x.GetValueHashAsync(canceler),
+                    () => y.GetValueHashAsync(canceler),
+                    mustIncludeAllValues,
+                    canceler
+                )
+                .ConfigureAwait(false);
+        }
+
+        if (describer.Inherits<IValueEquatable>())
+        {
+            foundComparisonMethod = true;
+
             IValueEquatable x = (IValueEquatable)Options.Randomizer.Create(type);
             IValueEquatable y = Options.Duplicator.Copy(x);
-            return VerifyValueEqualityAsync(
-                describer,
-                x,
-                y,
-                z => Task.FromResult(x.ValuesEqual(z)),
-                z => Task.FromResult(y.ValuesEqual(z)),
-                () => Task.FromResult(x.GetValueHash()),
-                () => Task.FromResult(y.GetValueHash()),
-                mustIncludeAllValues,
-                canceler
-            );
+            await VerifyValueEqualityAsync(
+                    describer,
+                    x,
+                    y,
+                    z => Task.FromResult(x.ValuesEqual(z)),
+                    z => Task.FromResult(y.ValuesEqual(z)),
+                    () => Task.FromResult(x.GetValueHash()),
+                    () => Task.FromResult(y.GetValueHash()),
+                    mustIncludeAllValues,
+                    canceler
+                )
+                .ConfigureAwait(false);
         }
-        else
+
+        if (!foundComparisonMethod)
         {
             object x = Options.Randomizer.Create(type);
             object y = Options.Duplicator.Copy(x);
-            return VerifyValueEqualityAsync(
-                describer,
-                x,
-                y,
-                z => Task.FromResult(x.Equals(z)),
-                z => Task.FromResult(y.Equals(z)),
-                () => Task.FromResult(x.GetHashCode()),
-                () => Task.FromResult(y.GetHashCode()),
-                mustIncludeAllValues,
-                canceler
-            );
+            await VerifyValueEqualityAsync(
+                    describer,
+                    x,
+                    y,
+                    z => Task.FromResult(x.Equals(z)),
+                    z => Task.FromResult(y.Equals(z)),
+                    () => Task.FromResult(x.GetHashCode()),
+                    () => Task.FromResult(y.GetHashCode()),
+                    mustIncludeAllValues,
+                    canceler
+                )
+                .ConfigureAwait(false);
         }
     }
 
