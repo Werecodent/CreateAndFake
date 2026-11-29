@@ -74,6 +74,12 @@ public sealed class MutatorEngineTests : AutoTester<MutatorEngine>
         Tools.Mutator.VariantOf<object>([value, item]).Assert().IsNotNull();
     }
 
+    [Fact]
+    internal static void VariantOf_EmptyWorks()
+    {
+        Tools.Mutator.VariantOf<object>([]).Assert().IsNotNull();
+    }
+
     [Theory, RandomData]
     internal static void VariantOf_Retries(bool sample)
     {
