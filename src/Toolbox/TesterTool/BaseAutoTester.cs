@@ -89,9 +89,10 @@ public abstract class BaseAutoTester(Type testType)
             && (
                 testType.GetMethod(nameof(Equals), [typeof(object)])!.DeclaringType
                     != typeof(object)
+                || TestTypeDescriber.Inherits<IAsyncValueEquatable>()
+                || TestTypeDescriber.Inherits<IValueEquatable>()
                 || TestTypeDescriber.Inherits<IValuerAsyncComparable>()
                 || TestTypeDescriber.Inherits<IValuerEquatable>()
-                || TestTypeDescriber.Inherits<IValueEquatable>()
             )
         )
         {
