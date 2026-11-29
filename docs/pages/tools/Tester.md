@@ -32,4 +32,4 @@ Options: <xref:Werecodent.CreateAndFake.TesterTool.TesterOptions>
 > ```
 
 > [!WARNING]
->  <xref:Werecodent.CreateAndFake.TesterTool.Tester> methods are not trivial and can be relatively slow.
+> Many <xref:Werecodent.CreateAndFake.TesterTool.Tester> methods are not trivial and can be relatively slow.

@@ -2,7 +2,7 @@ using Werecodent.CreateAndFake.ValuerTool.Engine;
 
 namespace Werecodent.CreateAndFake.ValuerTool.Hints;
 
-/// <summary>Handles comparing <see cref="IValuerComparable"/> instances for <see cref="IValuer"/>.</summary>
+/// <inheritdoc/>
 public sealed class ValuerComparableCompareHint : CompareHint<IValuerComparable>
 {
     /// <inheritdoc/>

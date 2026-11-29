@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Werecodent.CreateAndFake.Design;
 using Werecodent.CreateAndFake.Design.Content;
 using Werecodent.CreateAndFake.Design.Exceptions;
@@ -38,6 +39,7 @@ public sealed class MutatorEngine : ToolEngine<IMutateHint>, IMutatorEngine
             SkipAsyncValues = true,
         };
 
+        [ExcludeFromCodeCoverage] // Issue with generated query loop.
         bool isVariantCheck(object result)
         {
             if (

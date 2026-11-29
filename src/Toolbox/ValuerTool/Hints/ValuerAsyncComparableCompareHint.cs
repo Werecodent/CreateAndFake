@@ -4,7 +4,7 @@ using Werecodent.CreateAndFake.ValuerTool.Engine;
 
 namespace Werecodent.CreateAndFake.ValuerTool.Hints;
 
-/// <summary>Handles comparing <see cref="IValuerEquatable"/> instances for <see cref="IValuer"/>.</summary>
+/// <inheritdoc/>
 public sealed class ValuerAsyncComparableCompareHint : CompareHint<IValuerAsyncComparable>
 {
     /// <inheritdoc/>

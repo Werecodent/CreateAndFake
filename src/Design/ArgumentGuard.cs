@@ -1,6 +1,7 @@
 ﻿using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
+using Werecodent.CreateAndFake.Design.Comparisons;
 using Werecodent.CreateAndFake.Design.Exceptions;
 using Werecodent.CreateAndFake.Design.Extensions;
 using Werecodent.CreateAndFake.Design.Properties;
@@ -212,6 +213,11 @@ public static class ArgumentGuard
         }
 
         if (value is Task task && !task.IsCompleted)
+        {
+            return true;
+        }
+
+        if (value is IAsyncValueEquatable)
         {
             return true;
         }

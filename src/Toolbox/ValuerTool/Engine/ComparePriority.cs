@@ -26,55 +26,58 @@ public enum ComparePriority
     /// <summary>Priority for <see cref="EquatableCompareHint"/>.</summary>
     EquatableHint = 4,
 
+    /// <summary>Priority for <see cref="ValueEquatableCompareHint"/>.</summary>
+    ValueEquatableHint = 5,
+
+    /// <summary>Priority for <see cref="AsyncValueEquatableCompareHint"/>.</summary>
+    AsyncValueEquatableHint = 6,
+
     /// <summary>Priority for <see cref="ValuerEquatableCompareHint"/>.</summary>
-    ValuerEquatableHint = 5,
+    ValuerEquatableHint = 7,
 
     /// <summary>Priority for <see cref="ValuerComparableCompareHint"/>.</summary>
-    ValuerComparableHint = 6,
+    ValuerComparableHint = 8,
 
     /// <summary>Priority for <see cref="ValuerAsyncComparableCompareHint"/>.</summary>
-    ValuerAsyncComparableHint = 7,
-
-    /// <summary>Priority for <see cref="ValueEquatableCompareHint"/>.</summary>
-    ValueEquatableHint = 8,
+    ValuerAsyncComparableHint = 9,
 
     /// <summary>Priority for <see cref="StructuralEquatableCompareHint"/>.</summary>
-    StructuralEquatableHint = 9,
+    StructuralEquatableHint = 10,
 
     /// <summary>Priority for <see cref="DefaultEqualityCompareHint"/>.</summary>
-    DefaultEqualityHint = 10,
+    DefaultEqualityHint = 11,
 
     /// <summary>Priority for <see cref="StreamCompareHint"/>.</summary>
-    StreamHint = 11,
+    StreamHint = 12,
 
     /// <summary>Priority for <see cref="EnumerableCompareHint"/>.</summary>
-    EnumerableHint = 12,
+    EnumerableHint = 13,
 
     /// <summary>Priority for <see cref="SetCompareHint"/>.</summary>
-    SetHint = 13,
+    SetHint = 14,
 
     /// <summary>Priority for <see cref="DictionaryCompareHint"/>.</summary>
-    DictionaryHint = 14,
+    DictionaryHint = 15,
 
     /// <summary>Priority for <see cref="AsyncEnumerableCompareHint"/>.</summary>
-    AsyncEnumerableHint = 15,
+    AsyncEnumerableHint = 16,
 
     /// <summary>Priority for <see cref="AsyncSetCompareHint"/>.</summary>
-    AsyncSetHint = 16,
+    AsyncSetHint = 17,
 
     /// <summary>Priority for <see cref="FakedCompareHint"/>.</summary>
-    FakedHint = 17,
+    FakedHint = 18,
 
     /// <summary>Priority for <see cref="ValueTaskCompareHint"/>.</summary>
-    ValueTaskHint = 18,
+    ValueTaskHint = 19,
 
     /// <summary>Priority for <see cref="TaskCompareHint"/>.</summary>
-    TaskHint = 19,
+    TaskHint = 20,
 
     /// <summary>Priority for <see cref="HandlerCompareHint"/>.</summary>
-    HandlerHint = 20,
+    HandlerHint = 21,
 
     /// <summary>Starting priority for custom hints that'll execute first.</summary>
     /// <remarks>Add to this priority for even higher priorities.</remarks>
-    Highest = 21,
+    Highest = 22,
 }

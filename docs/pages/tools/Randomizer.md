@@ -33,6 +33,5 @@ Typically, many tests will verify behavior based upon specific values. Randomizi
 >}
 >```
 
-## Determinism
-
-When provided with a <xref:Werecodent.CreateAndFake.Design.Randomization.SeededRandom> untouched by parallelism, results will be deterministic and repeatable with same starting seed. This can be used to consistently replicate issues or behavior.
+> [!TIP]
+> When provided with a <xref:Werecodent.CreateAndFake.Design.Randomization.SeededRandom> untouched by parallelism, results will be deterministic and repeatable with same starting seed. This can be used to consistently replicate issues or behavior.

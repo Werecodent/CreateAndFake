@@ -3,10 +3,10 @@ using Werecodent.CreateAndFake.ValuerTool.Engine;
 
 namespace Werecodent.CreateAndFake.ValuerTool.Hints;
 
-/// <summary>Handles comparing <see cref="IValueEquatable"/> instances for <see cref="IValuer"/>.</summary>
+/// <inheritdoc/>
 public sealed class ValueEquatableCompareHint : CompareHint<IValueEquatable>
 {
-    /// <summary>Compares equatables by value as well.</summary>
+    /// <summary>Provides internal comparison to help triage.</summary>
     private static readonly PrivateObjectCompareHint _NestedHint = new();
 
     /// <inheritdoc/>

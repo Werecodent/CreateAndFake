@@ -241,15 +241,15 @@ public sealed class AsyncHashSet<T> : IAsyncSet<T>
 
         StringBuilder text = new();
 
-        text.Append("AsyncHashSet: {");
+        _ = text.Append("AsyncHashSet: {");
         foreach (KeyValuePair<int, IList<T>> row in contents)
         {
             foreach (T item in row.Value)
             {
-                text.AppendLine().Append("    ").Append(row.Key).Append(", ").Append(item);
+                _ = text.AppendLine().Append("    ").Append(row.Key).Append(", ").Append(item);
             }
         }
-        text.AppendLine().Append('}');
+        _ = text.AppendLine().Append('}');
 
         return text.ToString();
     }

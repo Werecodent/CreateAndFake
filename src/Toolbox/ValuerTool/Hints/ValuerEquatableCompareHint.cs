@@ -2,7 +2,7 @@
 
 namespace Werecodent.CreateAndFake.ValuerTool.Hints;
 
-/// <summary>Handles comparing <see cref="IValuerEquatable"/> instances for <see cref="IValuer"/>.</summary>
+/// <inheritdoc/>
 public sealed class ValuerEquatableCompareHint : CompareHint<IValuerEquatable>
 {
     /// <summary>Compares equatables by value as well.</summary>
