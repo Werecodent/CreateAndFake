@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using Werecodent.CreateAndFake.Design.Comparisons;
 using Werecodent.CreateAndFake.Design.Exceptions;
@@ -22,10 +23,13 @@ public sealed class AsyncValueEquatableCompareHint : CompareHint<IAsyncValueEqua
         CancellationToken canceler
     )
     {
+        [ExcludeFromCodeCoverage] // Generated async code can only be partially covered.
         async IAsyncEnumerable<Difference> lazyCompareAsync(
             [EnumeratorCancellation] CancellationToken token
         )
         {
+            token.ThrowIfCancellationRequested();
+
             if (!await expected.ValuesEqualAsync(actual, token).ConfigureAwait(false))
             {
                 yield return new Difference(
