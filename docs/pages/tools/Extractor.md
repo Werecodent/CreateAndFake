@@ -11,7 +11,7 @@ Options: <xref:Werecodent.CreateAndFake.ExtractorTool.ExtractorOptions>
 > ### Important Types
 > 
 > * <xref:Werecodent.CreateAndFake.ExtractorTool.Engine.IExtractHint> - Customizes <xref:Werecodent.CreateAndFake.ExtractorTool.Extractor> behavior for a specific <xref:System.Type>.
-> * <xref:Werecodent.CreateAndFake.ExtractorTool.Engine.ExtractPriority> - Values specifying running order for dynamically loaded hints.
+> * <xref:Werecodent.CreateAndFake.ExtractorTool.Engine.ExtractPriority> - Values specifying running order for dynamically loaded hints. Use to set an appropriate <xref:Werecodent.CreateAndFake.Design.Tooling.IToolHint.EnginePriority?displayProperty=nameWithType>.
 > * <xref:Werecodent.CreateAndFake.ExtractorTool.IContentMap> - Extracted content of an object.
 > * <xref:Werecodent.CreateAndFake.ExtractorTool.IAsyncContentMap> - Extracted content of an object.
 

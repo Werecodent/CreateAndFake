@@ -13,7 +13,10 @@
     "editor.rulers": [
         120
     ],
-    "[csharp][xml]": {
+    "[csharp]": {
+        "editor.defaultFormatter": "csharpier.csharpier-vscode"
+    },
+    "[xml]": {
         "editor.defaultFormatter": "csharpier.csharpier-vscode"
     },
     "json.schemaDownload.trustedDomains": {

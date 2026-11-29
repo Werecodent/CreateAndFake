@@ -17,4 +17,17 @@ public sealed class ToolboxTests : AssemblyTester
             );
         }
     }
+
+    [Fact]
+    internal static void Debug_Toolbox_RandomizerSupportedTypes()
+    {
+        Tools
+            .Randomizer.SupportedTypes.Select(t => new
+            {
+                Type = t,
+                Value = Tools.Randomizer.Create(t),
+            })
+            .Assert()
+            .Debug();
+    }
 }

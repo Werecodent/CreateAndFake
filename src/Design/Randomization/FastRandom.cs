@@ -8,7 +8,7 @@ namespace Werecodent.CreateAndFake.Design.Randomization;
 /// <inheritdoc/>
 public sealed class FastRandom(
     int iterationLimit = DesignDefaults.IterationLimit,
-    bool onlyValidValues = !DesignDefaults.IncludeInfinityAndNaNGeneration
+    bool onlyValidValues = !DesignDefaults.GenerateSpecialCaseValues
 ) : ValueRandom(iterationLimit, onlyValidValues)
 {
     /// <summary>Prevents concurrency issues for <see cref="_Gen"/>.</summary>

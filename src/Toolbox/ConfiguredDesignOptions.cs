@@ -25,10 +25,7 @@ public sealed record ConfiguredDesignOptions : DesignOptions
         {
             Seed = Config.GetValue(section, Seed),
             IterationLimit = Config.GetValue(section, IterationLimit),
-            IncludeInfinityAndNaNGeneration = Config.GetValue(
-                section,
-                IncludeInfinityAndNaNGeneration
-            ),
+            GenerateSpecialCaseValues = Config.GetValue(section, GenerateSpecialCaseValues),
         };
     }
 }

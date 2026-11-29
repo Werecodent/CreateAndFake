@@ -21,3 +21,5 @@ Options: <xref:Werecodent.CreateAndFake.RunnerTool.RunnerOptions>
 > * <xref:Werecodent.CreateAndFake.RunnerTool.Attributes.BaseSizeAttribute> - Test attribute implementation to be inherited by test frameworks.
 > * <xref:Werecodent.CreateAndFake.RunnerTool.Attributes.BaseStubAttribute> - Test attribute implementation to be inherited by test frameworks.
 > * <xref:Werecodent.CreateAndFake.RunnerTool.Attributes.BaseUniqueAttribute> - Test attribute implementation to be inherited by test frameworks.
+
+## Why Use the Runner?

@@ -104,7 +104,7 @@ public sealed class ToolSet(
 
         IRandom gen = new SeededRandom(
             commonOptions.IterationLimit,
-            !commonOptions.IncludeInfinityAndNaNGeneration,
+            !commonOptions.GenerateSpecialCaseValues,
             (seed ?? commonOptions.Seed) ?? Environment.TickCount
         );
 

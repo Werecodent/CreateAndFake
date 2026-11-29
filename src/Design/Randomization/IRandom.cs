@@ -13,7 +13,7 @@ public interface IRandom
     /// <seealso cref="SeededRandom"/>
     int? InitialSeed { get; }
 
-    /// <summary>Flag to prevent generating invalid values (NaN, -∞ and +∞).</summary>
+    /// <summary>Flag to prevent generating invalid values (NaN, -∞, +∞ and surrogate characters).</summary>
     bool OnlyValidValues { get; }
 
     /// <summary>Checks if <typeparamref name="T"/> can be used for <see cref="Next{T}()"/>.</summary>

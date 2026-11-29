@@ -11,7 +11,7 @@ Options: <xref:Werecodent.CreateAndFake.FakerTool.FakerOptions>
 > ### Important Types
 > 
 > * <xref:Werecodent.CreateAndFake.FakerTool.Engine.IFakeHint> - Customizes <xref:Werecodent.CreateAndFake.FakerTool.Faker> behavior for a specific <xref:System.Type>.
-> * <xref:Werecodent.CreateAndFake.FakerTool.Engine.FakePriority> - Values specifying running order for dynamically loaded hints.
+> * <xref:Werecodent.CreateAndFake.FakerTool.Engine.FakePriority> - Values specifying running order for dynamically loaded hints. Use to set an appropriate <xref:Werecodent.CreateAndFake.Design.Tooling.IToolHint.EnginePriority?displayProperty=nameWithType>.
 > * <xref:Werecodent.CreateAndFake.FakerTool.Proxy.IFaked> - Interface for all fakes produced by the tool.
 > * <xref:Werecodent.CreateAndFake.FakerTool.Proxy.FakeCallException> - ...
 > * <xref:Werecodent.CreateAndFake.FakerTool.Proxy.FakeVerifyException> - ...

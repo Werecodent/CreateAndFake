@@ -3,7 +3,7 @@
         "Design": {
             "Seed": 2,
             "IterationLimit": 876,
-            "IncludeInfinityAndNaNGeneration": true
+            "GenerateSpecialCaseValues": true
         },
         "Asserter": {
             "TriggerFailureForDebugAsserts": true,

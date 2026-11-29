@@ -17,18 +17,19 @@ Options: <xref:Werecodent.CreateAndFake.TesterTool.TesterOptions>
 > [!NOTE]
 > Automated testing has a dedicated documentation pages here: [AssemblyTester](~/pages/automation/AssemblyTester.md) & [AutoTester](~/pages/automation/AutoTester.md)
 
-## Example
+## Why Use the Tester?
 
-Simply create a test method and call the `Tester` case:
+...
 
-```csharp
-/// <summary>Verifies null reference exceptions are prevented.</summary>
-[Fact]
-public Task ValueRandom_GuardsNulls()
-{
-    return Tools.Tester.PreventsNullRefException<ValueRandom>();
-}
-```
+> ### Example
+>
+> ```csharp
+> [Fact]
+> public Task ValueRandom_GuardsNulls()
+> {
+>   return Tools.Tester.PreventsNullRefException<ValueRandom>();
+> }
+> ```
 
 > [!WARNING]
 >  <xref:Werecodent.CreateAndFake.TesterTool.Tester> methods are not trivial and can be relatively slow.

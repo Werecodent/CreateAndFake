@@ -21,11 +21,7 @@ public abstract class ExceptionTestBase<T> : AutoTester<T>
     [Fact]
     public void Exception_XmlSerializes()
     {
-        Limiter.Score.Retry(
-            "Not all System exceptions support xml serialization.",
-            () => Tools.Tester.VerifyXmlSerialization<T>(),
-            TestContext.Current.CancellationToken
-        );
+        Tools.Tester.VerifyXmlSerialization<T>();
     }
 
     [Fact]

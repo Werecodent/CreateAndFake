@@ -13,7 +13,7 @@ using Werecodent.CreateAndFake.RandomizerTool.Hints;
 namespace Werecodent.CreateAndFake.RandomizerTool;
 
 /// <summary>Fulfills generics for generic type definitions.</summary>
-public static class GenericResolver
+internal static class GenericResolver
 {
     /// <summary>All possible <see cref="Type"/>s that have default constructors.</summary>
     private static readonly FrozenSet<Type> _HasDefaultConstructor = TypeDescriber

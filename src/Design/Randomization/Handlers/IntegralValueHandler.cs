@@ -1,6 +1,7 @@
 namespace Werecodent.CreateAndFake.Design.Randomization.Handlers;
 
-/// <inheritdoc/>
+/// <summary>Handles randomizing <typeparamref name="T"/> values.</summary>
+/// <typeparam name="T"><inheritdoc cref="SupportedType" path="/summary"/></typeparam>
 /// <param name="byteSize">Size of <typeparamref name="T"/> in bytes.</param>
 /// <param name="bitFactory">Converts random bytes to <typeparamref name="T"/>.</param>
 /// <remarks>Not to be used for floating-point numeric types.</remarks>

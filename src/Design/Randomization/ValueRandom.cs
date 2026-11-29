@@ -12,7 +12,7 @@ namespace Werecodent.CreateAndFake.Design.Randomization;
 /// <param name="onlyValidValues"><inheritdoc cref="OnlyValidValues" path="/summary"/></param>
 public abstract class ValueRandom(
     int iterationLimit = DesignDefaults.IterationLimit,
-    bool onlyValidValues = !DesignDefaults.IncludeInfinityAndNaNGeneration
+    bool onlyValidValues = !DesignDefaults.GenerateSpecialCaseValues
 ) : IRandom
 {
     /// <summary>Handlers for all the supported types.</summary>
@@ -20,6 +20,7 @@ public abstract class ValueRandom(
         .Empty<IValueHandler?>()
         .Concat([
             new BoolValueHandler(),
+            new CharValueHandler(),
             new GuidValueHandler(),
             new FloatValueHandler(),
             new DoubleValueHandler(),
@@ -30,7 +31,6 @@ public abstract class ValueRandom(
             new DateTimeOffsetValueHandler(),
             new IntPtrValueHandler(IntPtr.Size),
             new UIntPtrValueHandler(UIntPtr.Size),
-            new IntegralValueHandler<char>(2, BitConverter.ToChar),
             new IntegralValueHandler<int>(4, BitConverter.ToInt32),
             new IntegralValueHandler<uint>(4, BitConverter.ToUInt32),
             new IntegralValueHandler<long>(8, BitConverter.ToInt64),

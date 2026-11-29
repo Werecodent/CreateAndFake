@@ -19,8 +19,7 @@ public record DesignOptions
     [ConfigurableOption]
     public int IterationLimit { get; init; } = DesignDefaults.IterationLimit;
 
-    /// <inheritdoc cref="DesignDefaults.IncludeInfinityAndNaNGeneration"/>
+    /// <inheritdoc cref="DesignDefaults.GenerateSpecialCaseValues"/>
     [ConfigurableOption]
-    public bool IncludeInfinityAndNaNGeneration { get; init; } =
-        DesignDefaults.IncludeInfinityAndNaNGeneration;
+    public bool GenerateSpecialCaseValues { get; init; } = DesignDefaults.GenerateSpecialCaseValues;
 }

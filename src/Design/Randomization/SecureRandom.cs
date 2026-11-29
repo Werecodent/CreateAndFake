@@ -7,7 +7,7 @@ namespace Werecodent.CreateAndFake.Design.Randomization;
 /// <inheritdoc/>
 public sealed class SecureRandom(
     int iterationLimit = DesignDefaults.IterationLimit,
-    bool onlyValidValues = !DesignDefaults.IncludeInfinityAndNaNGeneration
+    bool onlyValidValues = !DesignDefaults.GenerateSpecialCaseValues
 ) : ValueRandom(iterationLimit, onlyValidValues)
 {
     /// <inheritdoc/>

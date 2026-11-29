@@ -31,8 +31,7 @@ public sealed class SeededRandom : ValueRandom, IDeepCloneable<SeededRandom>
 
     /// <inheritdoc cref="SeededRandom(int, bool,int?)"/>
     public SeededRandom(int? seed = null)
-        : this(DesignDefaults.IterationLimit, !DesignDefaults.IncludeInfinityAndNaNGeneration, seed)
-    { }
+        : this(DesignDefaults.IterationLimit, !DesignDefaults.GenerateSpecialCaseValues, seed) { }
 
     /// <param name="seed"><inheritdoc cref="InitialSeed" path="/summary"/></param>
     /// <inheritdoc cref="SeededRandom(int, bool, int?, int)"/>
