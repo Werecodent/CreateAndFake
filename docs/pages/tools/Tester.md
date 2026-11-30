@@ -19,17 +19,14 @@ Options: <xref:Werecodent.CreateAndFake.TesterTool.TesterOptions>
 
 ## Why Use the Tester?
 
-...
+Usually the <xref:Werecodent.CreateAndFake.TesterTool.Tester> is used via its associated automated testers, but methods can be called manually as well. Additionally, there are a few methods not used in the automated testers that can be used:
 
-> ### Example
+> ### Extra Automation Behavior 
 >
-> ```csharp
-> [Fact]
-> public Task ValueRandom_GuardsNulls()
-> {
->   return Tools.Tester.PreventsNullRefException<ValueRandom>();
-> }
-> ```
+> * `PassthroughWithNoExceptionsAsync` - Verifies no exceptions are thrown on any method when using injection and random data. Verify useful for automatically testing classes with methods that simply call another layer in layered architectures.
+> * `VerifySupportsCancellationAsync` - Ensures methods that produce yielded <xref:System.Collections.Generic.IAsyncEnumerable`1> results cancel execution and throw upon their <xref:System.Threading.CancellationToken> canceled at various points.
+> * `VerifyXmlSerialization` - Serialization and deserialization test for XML.
+> * `VerifyJsonSerialization` - Serialization and deserialization test for JSON.
 
 > [!WARNING]
 > Many <xref:Werecodent.CreateAndFake.TesterTool.Tester> methods are not trivial and can be relatively slow.

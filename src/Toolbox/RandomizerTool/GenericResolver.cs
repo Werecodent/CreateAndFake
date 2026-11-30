@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Threading.Tasks.Sources;
 using Werecodent.CreateAndFake.Design;
 using Werecodent.CreateAndFake.Design.Exceptions;
+using Werecodent.CreateAndFake.Design.Properties;
 using Werecodent.CreateAndFake.Design.Types;
 using Werecodent.CreateAndFake.RandomizerTool.Engine;
 using Werecodent.CreateAndFake.RandomizerTool.Handlers;
@@ -179,10 +180,7 @@ internal static class GenericResolver
         int current = 0;
         foreach (int[] indexes in FindAllIndexes(possibleArgsPerArg))
         {
-            ArgumentGuard.ThrowUponIterationLimit(
-                current++,
-                Tools.Runner.Options.Design.IterationLimit
-            );
+            ArgumentGuard.ThrowUponIterationLimit(current++, DesignDefaults.IterationLimit);
 
             Type[] nextArgSet = new Type[genericArguments.Length];
             for (int i = 0; i < nextArgSet.Length; i++)
