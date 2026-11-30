@@ -38,7 +38,7 @@ internal static class SelfCreateHandlers
         ),
         new FactoryCreateHandler<SeededRandom>(rand => new SeededRandom(
             rand.Options.Gen.Next(7000, 8000),
-            false,
+            !rand.Options.Design.GenerateSpecialCaseValues,
             rand.Options.Gen.Next<int>()
         )),
         new FactoryCreateHandler<Limiter>(rand =>

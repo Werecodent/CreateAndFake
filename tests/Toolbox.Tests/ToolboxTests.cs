@@ -1,4 +1,5 @@
 using System.Reflection;
+using Werecodent.CreateAndFake.Design.Randomization;
 using Werecodent.CreateAndFake.FakerTool;
 using Werecodent.CreateAndFake.Samples.Scenarios;
 
@@ -70,6 +71,19 @@ public sealed class ToolboxTests : AssemblyTester
         faked.HasNested(dupe).SetupReturn(true, Times.Once);
 
         faked.HasNested(original).Assert().Is(true, "Checking value equality for configured args.");
+    }
+
+    [Fact]
+    public static void Toolbox_SeedIsDeterministic()
+    {
+        SeededRandom gen = new(5);
+
+        gen.Next<int>().Assert().Is(-825260579);
+        gen.Next<int>().Assert().Is(1292641934);
+        gen.Next<int>().Assert().Is(140109521);
+
+        gen.InitialSeed.Assert().Is(5);
+        gen.Seed.Assert().Is(1338796877);
     }
 
     [Fact]

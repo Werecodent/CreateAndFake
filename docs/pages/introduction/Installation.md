@@ -20,14 +20,14 @@ Reference the wanted package using NuGet by following these instructions:
   * `xUnit.v2` (2.2.0 -> 3.0.0)
   * `xUnit.v3` (3.0.0+)
 
-2) For attribute support, install using one of the following command (replace `{UnitTestFramework}` with your chosen version):
+2) For attribute support, install using one of the following commands (replace `{UnitTestFramework}` with your chosen version):
   ```sh
   dotnet add package Werecodent.CreateAndFake.{UnitTestFramework}
   ```
 
 3) Alternatively, install using the following command for just tool support (already included in attribute support versions):
   ```sh
-  dotnet add package Werecodent.CreateAndFake
+  dotnet add package Werecodent.CreateAndFake.Toolbox
   ```
 
 4) It's recommended to add the following implicit using lines to your `{tests}.csproj` file for ease of use:
