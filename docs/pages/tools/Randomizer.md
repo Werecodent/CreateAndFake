@@ -24,12 +24,12 @@ Typically, many tests will verify behavior based upon specific values. Randomizi
 >
 > ```csharp
 > [Fact]
-> public void GetX_NullPositionThrows()
+> public static void GetX_NullPositionThrows()
 > {
->   Sprite npc = Tools.Randomizer.Create<Sprite>();
->   npc.Position = null;
+>     Sprite npc = Tools.Randomizer.Create<Sprite>();
+>     npc.Position = null;
 >
->   Tools.Asserter.Throws<ArgumentNullException>(() => npc.GetX());
+>     Tools.Asserter.Throws<ArgumentNullException>(() => npc.GetX());
 >}
 >```
 

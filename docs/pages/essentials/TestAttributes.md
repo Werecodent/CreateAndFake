@@ -2,44 +2,110 @@
 
 ## Overview
 
-Text.
+Using a package with test attribute support is highly advised, as they enable the `Arrange` part of `Arrange-Act-Assert` setup via the test method's signature itself. The essential attribute is [[RandomData]](<xref:Werecodent.CreateAndFake.xUnit.v3.RandomDataAttribute>), when attached to a test method, triggers all parameters for that method to be randomized or controlled via additional parameter attributes:
 
-## Old
+> ### Attachable Attributes
+>
+> * [[Cap]](<xref:Werecodent.CreateAndFake.xUnit.v3.CapAttribute>) - Create the value within a range.
+> * [[Size]](<xref:Werecodent.CreateAndFake.xUnit.v3.SizeAttribute>) - Create the collection with between min and max items.
+> * [[Stub]](<xref:Werecodent.CreateAndFake.xUnit.v3.StubAttribute>) - Create the object as a stub.
+> * [[Fake]](<xref:Werecodent.CreateAndFake.xUnit.v3.FakeAttribute>) - Create the object as a stub with random behavior.
+> * [[Copy]](<xref:Werecodent.CreateAndFake.xUnit.v3.CopyAttribute>) - Create the object as a deep clone of a previous parameter.
+> * [[Unique]](<xref:Werecodent.CreateAndFake.xUnit.v3.UniqueAttribute>) - Create the attached object sharing no identifiable data with previous parameters.
+> * [[Inject]](<xref:Werecodent.CreateAndFake.xUnit.v3.InjectAttribute>) - Create the parameter using value injection with all previous parameters.
 
-For many test frameworks, attributes can create parameter data for test methods. For example, using xUnit:
+Only one attribute may be applied to each parameter. Without a parameter attribute, randomized values are created as variants so they don't equal by value.
 
-```csharp
-/// <summary>Verifies the option works.</summary>
-[Theory, RandomData]
-public static void AtLeast_Works(int value)
-{
-    Tools.Asserter.Is(false, Times.AtLeast(value).IsInRange(value - 1));
-    Tools.Asserter.Is(true, Times.AtLeast(value).IsInRange(value));
-    Tools.Asserter.Is(true, Times.AtLeast(value).IsInRange(value + 1));
-}
-```
+## RandomDataAttribute
 
-Using the following attribute:
+> ```csharp
+> [Theory, RandomData]
+> public static void CollidesWith_FalseWithDifferentPositions(
+>     Sprite a, Sprite b)
+> {
+>     a.CollidesWith(b).Assert().Is(false);
+> }
+> ```
 
-```csharp
-/// <summary>Populates theory data with random values.</summary>
-[AttributeUsage(AttributeTargets.Method, AllowMultiple = false, Inherited = true)]
-public sealed class RandomDataAttribute : DataAttribute
-{
-    /// <summary>Number of times to test the method.</summary>
-    public int Trials { get; set; } = 2;
+### CapAttribute
 
-    /// <summary>Generates data for a theory.</summary>
-    /// <param name="testMethod">Theory information.</param>
-    /// <returns>The generated data.</returns>
-    public override IEnumerable<object[]> GetData(MethodInfo testMethod)
-    {
-        if (testMethod == null) throw new ArgumentNullException(nameof(testMethod));
+> ```csharp
+> [Theory, RandomData]
+> public static void Cap_LimitsRange(
+>     [Cap(5)] int low, [Cap(5,9)] int high)
+> {
+>     low.Assert().IsLessThan(high);
+> }
+> ```
 
-        for (int i = 0; i < Math.Max(Trials, 0); i++)
-        {
-            yield return Tools.Randomizer.CreateFor(testMethod);
-        }
-    }
-}
-```
+### SizeAttribute
+
+> ```csharp
+> [Theory, RandomData]
+> public void DrawCardFor_ThrowsWithMaxHandSize(
+>     PokerGame deck, [Size(5)] List<Cards> hand)
+> {
+>     deck.Assert(x => x.DrawCardFor(hand)).Throws<Exception>();
+> }
+> ```
+
+### StubAttribute
+
+> ```csharp
+> [Theory, RandomData]
+> public static void CanSpeakTo_FalseWhenSilenced(
+>     Player hero, [Stub] Character monster)
+> {
+>     monster.IsSilenced.SetupReturn(true);
+>
+>     hero.CanSpeakTo(monster).Assert().Is(false);
+> }
+> ```
+
+### FakeAttribute
+
+> ```csharp
+> [Theory, RandomData]
+> public static void AddToCollection_WorksForAnyTitle(
+>     Library storage, [Fake] Book text)
+> {
+>     string? section = storage.AddToCollection(text);
+>     section.Assert().IsNot(null);
+> }
+> ```
+
+### CopyAttribute
+
+> ```csharp
+> [Theory, RandomData]
+> public static void CollidesWith_TrueWithSamePosition(
+>     Sprite a, [Copy] Sprite b)
+> {
+>     a.CollidesWith(b).Assert().Is(true);
+> }
+> ```
+
+### UniqueAttribute
+
+> ```csharp
+> [Theory, RandomData]
+> public void GetAccountDetails_MultiTenantSecure(
+>     Customer a, [Unique] Customer b)
+> {
+>     _testDb.Add([a, b]);
+>     _testInstance.GetAccountDetails(a.Id).Assert().UniqueFrom(b);
+> }
+> ```
+
+### InjectAttribute
+
+> ```csharp
+> [Theory, RandomData]
+> public static void GetMovieDetails_ReturnsFound(
+>     [Stub] IStorage db, [Injected] Endpoint api, Details movie)
+> {
+>     db.Find(movie.Name).SetupReturn(movie);
+> 
+>     api.GetMovieDetails(movie.Name).Assert().Is(movie);
+> }
+> ```

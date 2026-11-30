@@ -16,7 +16,7 @@ public sealed class RandomizerOptionsTests : AutoTester<RandomizerOptions>
     [Fact]
     internal static void RandomizerOptions_ModFormRandomizable()
     {
-        typeof(RandomizerMod).Tools().CreateRandomInstance().Assert().IsNotNull();
+        Tools.Randomizer.Create<RandomizerMod>().Assert().IsNotNull();
     }
 
     [Fact]

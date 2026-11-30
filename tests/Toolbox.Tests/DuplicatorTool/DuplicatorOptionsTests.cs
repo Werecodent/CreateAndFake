@@ -13,6 +13,6 @@ public sealed class DuplicatorOptionsTests : AutoTester<DuplicatorOptions>
     [Fact]
     internal static void DuplicatorOptions_ModFormRandomizable()
     {
-        typeof(DuplicatorMod).Tools().CreateRandomInstance().Assert().IsNotNull();
+        Tools.Randomizer.Create<DuplicatorMod>().Assert().IsNotNull();
     }
 }

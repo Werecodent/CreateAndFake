@@ -25,10 +25,10 @@ The <xref:Werecodent.CreateAndFake.DuplicatorTool.Duplicator> effectively stores
 >
 > ```csharp
 > [Theory, RandomData]
-> public void CollidesWith_TrueWithSamePosition(Sprite a, Sprite b)
+> public static void CollidesWith_TrueWithSamePosition(Sprite a, Sprite b)
 > {
->   b.Position = Tools.Duplicator.Copy(a.Position);
+>     b.Position = Tools.Duplicator.Copy(a.Position);
 > 
->   a.CollidesWith(b).Assert().Is(true);
+>     a.CollidesWith(b).Assert().Is(true);
 > }
 > ```

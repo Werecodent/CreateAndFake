@@ -13,6 +13,6 @@ public sealed class MutatorOptionsTests : AutoTester<MutatorOptions>
     [Fact]
     internal static void MutatorOptions_ModFormRandomizable()
     {
-        typeof(MutatorMod).Tools().CreateRandomInstance().Assert().IsNotNull();
+        Tools.Randomizer.Create<MutatorMod>().Assert().IsNotNull();
     }
 }

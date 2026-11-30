@@ -13,6 +13,6 @@ public sealed class RunnerOptionsTests : AutoTester<RunnerOptions>
     [Fact]
     internal static void RunnerOptions_ModFormRandomizable()
     {
-        typeof(RunnerMod).Tools().CreateRandomInstance().Assert().IsNotNull();
+        Tools.Randomizer.Create<RunnerMod>().Assert().IsNotNull();
     }
 }

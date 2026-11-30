@@ -44,7 +44,7 @@ public sealed class ReflectionCreateHandlersTests() : AutoTester(typeof(Reflecti
             RunResult result = null;
             try
             {
-                instance = method.ReflectedType.Tools().CreateRandomInstance();
+                instance = method.ReflectedType.Tools().Create();
 
 #pragma warning disable CA1849, MA0042, S6966, VSTHRD103 // For testing.
                 syncWrapper = Tools.Runner.CreateFor(method, TestContext.Current.CancellationToken);

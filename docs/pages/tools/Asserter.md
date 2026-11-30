@@ -20,9 +20,9 @@ As the <xref:Werecodent.CreateAndFake.ValuerTool.Valuer> is hooked into the <xre
 
 > ```csharp
 > [Theory, RandomData]
-> internal static void Tools_DataSampleExample(DataSample original, DataSample variant) 
+> public static void Tools_DataSampleExample(DataSample original, DataSample variant) 
 > {
->   original.Assert().Is(variant, "Expected to fail.");
+>     original.Assert().Is(variant, "Expected to fail.");
 > }
 > ```
 

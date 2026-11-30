@@ -12,9 +12,7 @@ public static class Issue107Tests
     [Fact]
     internal static void Issue107_SelfReferenceGenericMustHaveSubclass()
     {
-        typeof(SelfReferenceContainer<>)
-            .Assert(x => x.Tools().CreateRandomInstance())
-            .Throws<ToolException>();
+        typeof(SelfReferenceContainer<>).Assert(x => x.Tools().Create()).Throws<ToolException>();
 
         typeof(SelfReferenceContainer<>)
             .Assert(x => Tools.Randomizer.Inject(x, []))

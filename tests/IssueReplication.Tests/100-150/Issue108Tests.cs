@@ -24,7 +24,7 @@ public static class Issue108Tests
     [Fact]
     internal static void Issue108_SupportsSelfReference()
     {
-        typeof(InnerStuff<>).Tools().CreateRandomInstance().Assert().IsNotNull();
+        Tools.Randomizer.Create(typeof(InnerStuff<>)).Assert().IsNotNull();
     }
 
     [Theory, RandomData]
@@ -36,7 +36,7 @@ public static class Issue108Tests
     [Fact]
     internal static void Issue108_SupportsContainerWithSelfReferenceContent()
     {
-        typeof(Container<>).Tools().CreateRandomInstance().Assert().IsNotNull();
+        Tools.Randomizer.Create(typeof(Container<>)).Assert().IsNotNull();
     }
 
     [Theory, RandomData]

@@ -33,7 +33,7 @@ public abstract class MutateHintTestBase<T>(
     {
         foreach (Type type in _validTypes)
         {
-            object data = type.Tools().CreateRandomInstance();
+            object data = type.Tools().Create();
             TestInstance
                 .TryToModify(data, CreateChainer())
                 .HasData.Assert()
@@ -52,7 +52,7 @@ public abstract class MutateHintTestBase<T>(
     {
         foreach (Type type in _invalidTypes)
         {
-            object data = type.Tools().CreateRandomInstance();
+            object data = type.Tools().Create();
             TestInstance
                 .TryToModify(data, CreateChainer())
                 .HasData.Assert()
@@ -98,8 +98,8 @@ public abstract class MutateHintTestBase<T>(
     {
         object data =
             (collectionSize == null)
-                ? type.Tools().CreateRandomInstance()
-                : type.Tools().CreateRandomSizedInstance(collectionSize.Value);
+                ? type.Tools().Create()
+                : type.Tools().CreateSized(collectionSize.Value);
         object original = data.Tools().Copy();
 
         TestInstance

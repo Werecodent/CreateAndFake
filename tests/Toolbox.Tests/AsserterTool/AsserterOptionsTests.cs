@@ -13,6 +13,6 @@ public sealed class AsserterOptionsTests : AutoTester<AsserterOptions>
     [Fact]
     internal static void AsserterOptions_ModFormRandomizable()
     {
-        typeof(AsserterMod).Tools().CreateRandomInstance().Assert().IsNotNull();
+        Tools.Randomizer.Create<AsserterMod>().Assert().IsNotNull();
     }
 }

@@ -22,7 +22,7 @@ To tweak the options used for the tests, override the <xref:Werecodent.CreateAnd
 
 > ```csharp
 > protected override Func<TesterOptions, TesterOptions> OptionConfiguration { get; } =
->   opt => opt with { TestClassNameSuffixes = ["Test", "Tests", "TestBase"] };
+>     opt => opt with { TestClassNameSuffixes = ["Test", "Tests", "TestBase"] };
 > ```
 
 View the <xref:Werecodent.CreateAndFake.TesterTool.TesterOptions> for available options along with the documentation for the <xref:Werecodent.CreateAndFake.xUnit.v3.AssemblyTester> methods for which options are relevant to each test. Each test method can also be overridden if necessary.

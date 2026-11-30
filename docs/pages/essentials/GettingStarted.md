@@ -1,65 +1,89 @@
 # Getting Started
 
-## Fluent
+## Overview
 
-Text.
-
-## Static
-
-Text.
+There are four primary ways of using the framework, all designed to be easy to use and remember:
 
 > [!TIP]
 > It is highly recommended to always add an [AssemblyTester](~/pages/automation/AssemblyTester.md) instance in a test assembly.
 
-## Old
+## Static Invocation
 
-Welcome to the documentation source for developers. 
+All tools may be used via the static call to `Tools.{x}`, which provides the configured <xref:Werecodent.CreateAndFake.ToolSet>.
 
-## Quick Start
+> ### Tools.{x} Example
+> 
+> ```csharp
+> [Fact]
+> public static void Toolbox_StaticIntegration()
+> {
+>     DataSample original = Tools.Randomizer.Create<DataSample>();
+>     DataSample variant = Tools.Mutator.Variant(original);
+>     DataSample dupe = Tools.Duplicator.Copy(original);
+> 
+>     Tools.Asserter.Is(original, dupe);
+>     Tools.Asserter.IsNot(original, variant);
+> 
+>     Fake<DataSample> faked = Tools.Faker.Stub<DataSample>();
+>     faked.Setup(
+>         d => d.HasNested(dupe),
+>         Behavior.Returns(true, Times.Once));
+> 
+>     Tools.Asserter.Is(true, faked.Dummy.HasNested(original),
+>         "Checking value equality for configured args.");
+> }
+> ```
 
-A default set of all tools are ready to use under the static class Tools.
+## Fluent Extensions
 
-```csharp
-/// <summary>Verifies that the tools integrate together.</summary>
-[Fact]
-public void Tools_IntegrationWorks()
-{
-    DataSample original = Tools.Randomizer.Create<DataSample>();
-    DataSample variant = Tools.Mutator.Variant(original);
-    DataSample dupe = Tools.Duplicator.Copy(original);
+* `{x}.Tools()` - Provides tool functionality available for the instance.
+* `{x}.Assert()` - Provides assertions available to the instance.
+* `{x}.SetupReturn()` - Provides behavior configuration for fakes.
 
-    Tools.Asserter.Is(original, dupe);
-    Tools.Asserter.IsNot(original, variant);
+> ### Fluent Example
+> 
+> ```csharp
+> [Fact]
+> public static void Toolbox_FluentIntegration()
+> {
+>     DataSample original = typeof(DataSample).Tools().Create();
+>     DataSample variant = original.Tools().Variant();
+>     DataSample dupe = original.Tools().Copy();
+> 
+>     dupe.Assert().Is(original);
+>     variant.Assert().IsNot(original);
+> 
+>     DataHolderSample faked = typeof(DataHolderSample).Tools().Stub();
+>     faked.HasNested(dupe).SetupReturn(true, Times.Once);
+> 
+>     faked.HasNested(original).Assert().Is(true, 
+>         "Checking value equality for configured args.");
+> }
+> ```
 
-    Fake<DataSample> faked = Tools.Faker.Mock<DataSample>();
-    faked.Setup(
-        d => d.HasNested(dupe),
-        Behavior.Returns(true, Times.Once));
+## Test Attributes
 
-    Tools.Asserter.Is(true, faked.Dummy.HasNested(original),
-        "Value equality did not work for args.");
+Tool behavior can be integrated into test generation via [Test Attributes](~/pages/essentials/TestAttributes.md), see its documentation page for more details.
 
-    faked.Verify(Times.Once);
-}
-```
-
-The tools are designed to cover many common scenarios including immutable classes, classes with private fields, and classes with static factories instead of constructors.
+> ### Attribute Example
+> 
+> ```csharp
+> [Theory, RandomData]
+> public static void Toolbox_AttributeIntegration(
+>     DataSample original, [Copy] DataSample dupe, DataSample variant, [Stub] DataHolderSample faked)
+> {
+>     dupe.Assert().Is(original);
+>     variant.Assert().IsNot(original);
+> 
+>     faked.HasNested(dupe).SetupReturn(true, Times.Once);
+> 
+>     faked.HasNested(original).Assert().Is(true, "Checking value equality for configured args.");
+> }
+> ```
 
 ## Customization
 
 In case the default behavior is not enough, each tool can be customized for individual needs by creating your own instances. Additionally, interfaces have been provided for data classes to properly behave with the tools instead. Visit any tool's page to be guided on either route.
-
-Although each tool can be created and customized on a per test basis, the global tools can be modified via a 'ModuleInitializer':
-
-```csharp
-[ModuleInitializer]
-internal static void ModifyTools()
-{
-    Tools.Source = ToolSet.CreateViaSeed(100);
-
-    Tools.Randomizer.AddHint(new StringCreateHint());
-}
-```
 
 This way, any customization changes are picked up throughout your code.
 
@@ -74,7 +98,7 @@ This library provides a solution:
 ```csharp
 /// <summary>Verifies data can roundtrip.</summary>
 [Fact]
-public void DataHolder_BinarySerializes()
+public static void DataHolder_BinarySerializes()
 {
     DataHolder original = Tools.Randomizer.Create<DataHolder>();
     IFormatter formatter = new BinaryFormatter();
@@ -114,7 +138,7 @@ Providing an initial seed and using the `SeededRandom` enables one to get the sa
 ```csharp
 /// <summary>Verifies values are deterministic based upon seed.</summary>
 [Fact]
-public void Seed_Deterministic()
+public static void Seed_Deterministic()
 {
     SeededRandom gen = new SeededRandom(5);
     

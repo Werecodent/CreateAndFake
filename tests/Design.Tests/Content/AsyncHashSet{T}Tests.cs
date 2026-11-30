@@ -1,16 +1,14 @@
 using Werecodent.CreateAndFake.Design.Comparisons;
 using Werecodent.CreateAndFake.Design.Content;
 using Werecodent.CreateAndFake.Samples.Scenarios;
+using Werecodent.CreateAndFake.TesterTool;
 
 namespace Werecodent.CreateAndFake.Design.Tests.Content;
 
-public static class AsyncHashSet_T_Tests
+public sealed class AsyncHashSet_T_Tests() : AutoTester(typeof(AsyncHashSet<>))
 {
-    [Fact]
-    internal static void Debug_AsyncHashSet_T_ToString()
-    {
-        Tools.Randomizer.Create(typeof(AsyncHashSet<>)).Assert().Debug();
-    }
+    protected override Func<TesterOptions, TesterOptions> OptionConfiguration { get; } =
+        opt => opt with { MethodsToIgnore = [nameof(AsyncHashSet<>.AddToAsync)] };
 
     [Theory, RandomData]
     internal static void Debug_AsyncHashSet_T_CompletedToString(
@@ -61,25 +59,6 @@ public static class AsyncHashSet_T_Tests
     internal static Task Debug_AsyncHashSet_T_EnumerateString(AsyncHashSet<AsyncDataSample> sample)
     {
         return sample.Assert().DebugAsync(TestContext.Current.CancellationToken);
-    }
-
-    [Fact]
-    internal static Task AsyncHashSet_T_GuardsNulls()
-    {
-        return Tools.Tester.PreventsNullRefExceptionAsync(
-            typeof(AsyncHashSet<>).Tools().CreateRandomInstance(),
-            TestContext.Current.CancellationToken
-        );
-    }
-
-    [Fact]
-    internal static Task AsyncHashSet_T_NoParameterMutation()
-    {
-        return Tools.Tester.PreventsParameterMutationAsync(
-            typeof(AsyncHashSet<>).Tools().CreateRandomInstance(),
-            TestContext.Current.CancellationToken,
-            opt => opt with { MethodsToIgnore = [nameof(AsyncHashSet<>.AddToAsync)] }
-        );
     }
 
     [Theory, RandomData]

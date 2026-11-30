@@ -14,9 +14,13 @@ namespace Werecodent.CreateAndFake.MSTest.v3;
 ///     Earlier Parameters will be used to construct later Parameters if possible.<br/>
 ///     Use with Parameter attributes to control randomization behavior:
 ///     <list type="bullet"><item>
+///         <see cref="CapAttribute"/>,
+///         <see cref="CopyAttribute"/>,
+///         <see cref="FakeAttribute"/>,
+///         <see cref="InjectAttribute"/>,
 ///         <see cref="SizeAttribute"/>,
-///         <see cref="FakeAttribute"/> &amp;
-///         <see cref="StubAttribute"/>
+///         <see cref="StubAttribute"/> &amp;
+///         <see cref="UniqueAttribute"/>
 ///     </item></list>
 ///     <example>
 ///         Example test:<code>

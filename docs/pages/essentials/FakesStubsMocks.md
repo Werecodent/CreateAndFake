@@ -25,10 +25,10 @@ Note that a `Mock` attribute is not available due to instability when frameworks
 >
 > ```csharp
 > [Theory, RandomData]
-> internal static void GetItemAsync_ThrowsAsMock([Stub] IStorage db, int id)
+> public static void GetItemAsync_ThrowsAsMock([Stub] IStorage db, int id)
 > {
->   db.Tools().ToFake().ThrowByDefault = true;
->   db.GetItemAsync(id).Assert().Throws<Exception>();
+>     db.Tools().ToFake().ThrowByDefault = true;
+>     db.GetItemAsync(id).Assert().Throws<Exception>();
 > }
 > ```
 
@@ -51,19 +51,19 @@ While optional, using the fluent interface is the easiest way to manage fakes, a
 >
 > ```csharp
 > [Theory, RandomData]
-> internal static void Read_TextFromPage(
+> public static void Read_TextFromPage(
 >     [Fake] IBook book, int page, int line, string text)
 > {
->   // For methods with returns:  
->   book.Read(page, Arg.Any<int>()).SetupReturn(text);
->   book.Read(page, line).Assert().Is(text);
+>     // For methods with returns:  
+>     book.Read(page, Arg.Any<int>()).SetupReturn(text);
+>     book.Read(page, line).Assert().Is(text);
 >
->   // For void methods:
->   book.SetupReturn(x => x.Close(), Behavior.None(Times.Once));
->   book.Close();
+>     // For void methods:
+>     book.SetupReturn(x => x.Close(), Behavior.None(Times.Once));
+>     book.Close();
 >
->   // Verifies all behavior is called as expected.
->   book.Assert().Called(Times.AtLeast(2));
+>     // Verifies all behavior is called as expected.
+>     book.Assert().Called(Times.AtLeast(2));
 > }
 > ```
 
@@ -78,19 +78,19 @@ The <xref:Werecodent.CreateAndFake.FakerTool.Fake`1> is the wrapper for fakes to
 >
 > ```csharp
 > [Theory, RandomData]
-> internal static void Read_TextFromPage(
+> public static void Read_TextFromPage(
 >     Fake<IBook> book, int page, int line, string text)
 > {
->   // For methods with returns:  
->   book.Setup(x => x.Read(page, Arg.Any<int>()), Behavior.Returns(text));
->   book.Dummy.Read(page, line).Assert().Is(text);
+>     // For methods with returns:  
+>     book.Setup(x => x.Read(page, Arg.Any<int>()), Behavior.Returns(text));
+>     book.Dummy.Read(page, line).Assert().Is(text);
 >
->   // For void methods:
->   book.Setup(x => x.Close(), Behavior.None(Times.Once));
->   book.Dummy.Close();
+>     // For void methods:
+>     book.Setup(x => x.Close(), Behavior.None(Times.Once));
+>     book.Dummy.Close();
 >
->   // The wrapper may also verify all behavior is called as expected.
->   book.Verify(Times.AtLeast(2));
+>     // The wrapper may also verify all behavior is called as expected.
+>     book.Verify(Times.AtLeast(2));
 > }
 > ```
 
@@ -106,51 +106,51 @@ The assembly containing internals must grant visibility to the dynamic assembly 
 
 The fakes can be setup using the string names for protected methods with an array containing the parameters to match. However, note that using `Arg` conditions requires the .Lambda versions to successfully match calls.
 
-```csharp
-/// <summary>Verifies hints generate the hashes.</summary>
-[Fact]
-public void GetHashCode_ValidHint()
-{
-    object data = new object();
-    int result = Tools.Randomizer.Create<int>();
-
-    Fake<CompareHint> hint = Tools.Faker.Mock<CompareHint>();
-    hint.Setup("Supports",
-        new[] { data, data, Arg.LambdaAny<IValuerChainer>() },
-        Behavior.Returns(true, Times.Once));
-    hint.Setup("GetHashCode",
-        new[] { data, Arg.LambdaAny<IValuerChainer>() },
-        Behavior.Returns(result, Times.Once));
-
-    Tools.Asserter.Is(result, new Valuer(false, hint.Dummy).GetHashCode(data));
-    hint.Verify(Times.Exactly(2));
-}
-```
+> ```csharp
+> /// <summary>Verifies hints generate the hashes.</summary>
+> [Fact]
+> public void GetHashCode_ValidHint()
+> {
+>     object data = new object();
+>     int result = Tools.Randomizer.Create<int>();
+> 
+>     Fake<CompareHint> hint = Tools.Faker.Mock<CompareHint>();
+>     hint.Setup("Supports",
+>         new[] { data, data, Arg.LambdaAny<IValuerChainer>() },
+>         Behavior.Returns(true, Times.Once));
+>     hint.Setup("GetHashCode",
+>         new[] { data, Arg.LambdaAny<IValuerChainer>() },
+>         Behavior.Returns(result, Times.Once));
+> 
+>     Tools.Asserter.Is(result, new Valuer(false, hint.Dummy).GetHashCode(data));
+>     hint.Verify(Times.Exactly(2));
+> }
+> ```
 
 ## Faking Ref & Out
 
 The special class `OutRef` is used to handle reference behavior:
 
-```csharp
-/// <summary>Verifies faking works with out and ref arguments.</summary>
-[Theory, RandomData]
-public void Fake_HandlesOut(string data, string start)
-{
-    Fake<OutRefSample> fake = Tools.Faker.Mock<OutRefSample>();
-    fake.Setup(
-        d => d.WithOut(out Arg.AnyRef<string>().Var),
-        Behavior.Set((OutRef<string> d) => { d.Var = data; }, Times.Once));
-    fake.Setup(
-        d => d.WithRef(ref Arg.WhereRef<string>(v => v == start).Var),
-        Behavior.Set((OutRef<string> d) => { d.Var = data; }, Times.Once));
-
-    fake.Dummy.WithOut(out string outValue);
-    Tools.Asserter.Is(data, outValue);
-
-    string refValue = start;
-    fake.Dummy.WithRef(ref refValue);
-    Tools.Asserter.Is(data, refValue);
-
-    fake.Verify(2);
-}
-```
+> ```csharp
+> /// <summary>Verifies faking works with out and ref arguments.</summary>
+> [Theory, RandomData]
+> public void Fake_HandlesOut(string data, string start)
+> {
+>     Fake<OutRefSample> fake = Tools.Faker.Mock<OutRefSample>();
+>     fake.Setup(
+>         d => d.WithOut(out Arg.AnyRef<string>().Var),
+>         Behavior.Set((OutRef<string> d) => { d.Var = data; }, Times.Once));
+>     fake.Setup(
+>         d => d.WithRef(ref Arg.WhereRef<string>(v => v == start).Var),
+>         Behavior.Set((OutRef<string> d) => { d.Var = data; }, Times.Once));
+> 
+>     fake.Dummy.WithOut(out string outValue);
+>     Tools.Asserter.Is(data, outValue);
+> 
+>     string refValue = start;
+>     fake.Dummy.WithRef(ref refValue);
+>     Tools.Asserter.Is(data, refValue);
+> 
+>     fake.Verify(2);
+> }
+> ```

@@ -23,7 +23,7 @@ The <xref:Werecodent.CreateAndFake.MutatorTool.Mutator> ensures randomized data 
 >
 > ```csharp
 > [Theory, RandomData]
-> public void CollidesWith_FalseWithDifferentPosition(Sprite a, [Copy] Sprite b)
+> public static void CollidesWith_FalseWithDifferentPosition(Sprite a, [Copy] Sprite b)
 > {
 >     b.Position = Tools.Mutator.Variant(a.Position);
 > 

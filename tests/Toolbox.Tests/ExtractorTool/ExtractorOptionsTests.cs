@@ -13,6 +13,6 @@ public sealed class ExtractorOptionsTests : AutoTester<ExtractorOptions>
     [Fact]
     internal static void ExtractorOptions_ModFormRandomizable()
     {
-        typeof(ExtractorMod).Tools().CreateRandomInstance().Assert().IsNotNull();
+        Tools.Randomizer.Create<ExtractorMod>().Assert().IsNotNull();
     }
 }

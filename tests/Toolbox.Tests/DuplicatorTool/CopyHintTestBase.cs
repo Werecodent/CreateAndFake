@@ -52,7 +52,7 @@ public abstract class CopyHintTestBase<T>(
             CopyHintResult result = CopyHintResult.None;
             try
             {
-                data = type.Tools().CreateRandomInstance();
+                data = type.Tools().Create();
                 result = TestInstance.TryCopy(data, CreateChainer());
 
                 await result
@@ -85,7 +85,7 @@ public abstract class CopyHintTestBase<T>(
     {
         foreach (Type type in _invalidTypes)
         {
-            object data = type.Tools().CreateRandomInstance();
+            object data = type.Tools().Create();
             try
             {
                 await TestInstance

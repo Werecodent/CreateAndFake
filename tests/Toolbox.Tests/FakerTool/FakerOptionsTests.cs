@@ -13,6 +13,6 @@ public sealed class FakerOptionsTests : AutoTester<FakerOptions>
     [Fact]
     internal static void FakerOptions_ModFormRandomizable()
     {
-        typeof(FakerMod).Tools().CreateRandomInstance().Assert().IsNotNull();
+        Tools.Randomizer.Create<FakerMod>().Assert().IsNotNull();
     }
 }

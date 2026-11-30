@@ -13,6 +13,6 @@ public sealed class ValuerOptionsTests : AutoTester<ValuerOptions>
     [Fact]
     internal static void ValuerOptions_ModFormRandomizable()
     {
-        typeof(ValuerMod).Tools().CreateRandomInstance().Assert().IsNotNull();
+        Tools.Randomizer.Create<ValuerMod>().Assert().IsNotNull();
     }
 }

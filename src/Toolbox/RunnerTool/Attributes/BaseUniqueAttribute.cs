@@ -4,7 +4,9 @@ using Werecodent.CreateAndFake.Design;
 
 namespace Werecodent.CreateAndFake.RunnerTool.Attributes;
 
-/// <summary>Flag to create the attached <see langword="object"/> as a stub with injected random behavior.</summary>
+/// <summary>
+///     Flag to create the attached <see langword="object"/> sharing no identifiable data with previous parameters.
+/// </summary>
 /// <seealso cref="IRunner.CreateFor(MethodBase,CancellationToken,RunnerMod)"/>
 /// <seealso cref="RandomizerTool.IRandomizer.Inject"/>
 /// <seealso cref="FakerTool.IFaker.Stub(Type,IEnumerable{Type})"/>

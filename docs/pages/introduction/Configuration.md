@@ -60,7 +60,7 @@ Remember to export the files to be picked up during testing via adding the follo
 > ```xml
 > <ItemGroup>
 >   <Content Include="testsettings.json">
->       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+>     <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 >   </Content>
 > </ItemGroup>
 > ```
@@ -76,7 +76,7 @@ All tool methods have an optional settings override parameter that will apply fo
 >
 > ```csharp
 > text.Assert().Is(original, opt => opt with { 
->   ComparisonModeForStringAsserts = StringComparison.CurrentCulture,
+>     ComparisonModeForStringAsserts = StringComparison.CurrentCulture,
 > });
 > ```
 
@@ -86,7 +86,7 @@ Similar to customizing method calls, each tool has a `WithOptions` method that w
 >
 > ```csharp
 > IRandomizer maker = Tools.Randomizer.WithOptions(opt => opt with {
->   StringCharacterSet = ['A'],
+>     StringCharacterSet = ['A'],
 > });
 > maker.CreateSized<string>(3).Assert().Is("AAA");
 > ```
