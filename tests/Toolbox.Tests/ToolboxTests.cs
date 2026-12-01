@@ -1,5 +1,6 @@
 using System.Reflection;
 using Werecodent.CreateAndFake.Design.Randomization;
+using Werecodent.CreateAndFake.Design.Tooling;
 using Werecodent.CreateAndFake.FakerTool;
 using Werecodent.CreateAndFake.Samples.Scenarios;
 
@@ -15,7 +16,7 @@ public sealed class ToolboxTests : AssemblyTester
         for (int i = 0; i < 100; i++)
         {
             await Tools.Tester.VerifyToolSetSupportAsync(
-                [typeof(int?)],
+                [typeof(DesignOptions)],
                 TestContext.Current.CancellationToken
             );
         }

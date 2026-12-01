@@ -1,5 +1,6 @@
 ﻿using System.Reflection;
 using Werecodent.CreateAndFake.Design;
+using Werecodent.CreateAndFake.Design.Tooling;
 using Werecodent.CreateAndFake.Design.Types;
 
 namespace Werecodent.CreateAndFake.FakerTool.Proxy;
@@ -37,6 +38,10 @@ internal static class Subclasser
         {
             typeof(StreamWriter),
             $"{typeof(StreamWriter)} not supported without a provided constructor."
+        },
+        {
+            typeof(ToolHintOptions<,>),
+            $"Only subclasses of {typeof(ToolHintOptions<,>)} supported."
         },
 #if NET11_0_OR_GREATER
         { typeof(FieldInfo), $"{typeof(FieldInfo)} itself has specific issues being faked." },
@@ -111,10 +116,10 @@ internal static class Subclasser
         ArgumentGuard.ThrowIfNull(options);
 
         return (IFaked)
-            CreateInfo(parent, interfaces)
-                .AsType()
-                .GetConstructor([Emitter.MetaType])!
-                .Invoke([new FakeMetaProvider(options.Gen.Next<int>(), options)]);
+            Activator.CreateInstance(
+                CreateInfo(parent, interfaces).AsType(),
+                [new FakeMetaProvider(options.Gen.Next<int>(), options)]
+            )!;
     }
 
     /// <summary>Creates a subclass of the given type.</summary>
@@ -191,21 +196,6 @@ internal static class Subclasser
             return (
                 false,
                 new ArgumentException("Static virtual members not yet supported.", nameof(parent))
-            );
-        }
-        else if (
-            info.Properties.Settable.Any(p =>
-                p.SetMethod!.ReturnParameter.GetRequiredCustomModifiers()
-                    .Contains(typeof(System.Runtime.CompilerServices.IsExternalInit))
-            )
-        )
-        {
-            return (
-                false,
-                new ArgumentException(
-                    "Classes with init properties not yet supported.",
-                    nameof(parent)
-                )
             );
         }
         else
