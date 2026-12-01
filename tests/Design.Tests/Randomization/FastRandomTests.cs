@@ -1,4 +1,5 @@
 ﻿using Werecodent.CreateAndFake.Design.Exceptions;
+using Werecodent.CreateAndFake.Design.Properties;
 using Werecodent.CreateAndFake.Design.Randomization;
 using Werecodent.CreateAndFake.Design.Reiteration;
 
@@ -6,14 +7,14 @@ namespace Werecodent.CreateAndFake.Design.Tests.Randomization;
 
 public sealed class FastRandomTests() : ValueRandomTestBase<FastRandom>(new())
 {
-    private static readonly HashSet<double> _BadDoubles =
+    private static readonly double[] _BadDoubles =
     [
         double.NaN,
         double.NegativeInfinity,
         double.PositiveInfinity,
     ];
 
-    private static readonly HashSet<float> _BadFloats =
+    private static readonly float[] _BadFloats =
     [
         float.NaN,
         float.NegativeInfinity,
@@ -30,7 +31,7 @@ public sealed class FastRandomTests() : ValueRandomTestBase<FastRandom>(new())
     {
         FastRandom random = new(10, false);
 
-        new Limiter(20000).StallUntil(
+        new Limiter(DesignDefaults.IterationLimit).StallUntil(
             "Trying to create bad double.",
             () => _BadDoubles.Contains(random.Next<double>()),
             TestContext.Current.CancellationToken
@@ -68,7 +69,7 @@ public sealed class FastRandomTests() : ValueRandomTestBase<FastRandom>(new())
 
         Limiter.Myriad.Repeat(
             "Trying to avoid bad doubles.",
-            () => _BadDoubles.Contains(random.Next<double>()).Assert().Is(false),
+            () => _BadDoubles.Assert().ContainsNot(random.Next<double>()),
             TestContext.Current.CancellationToken
         );
     }
@@ -80,7 +81,7 @@ public sealed class FastRandomTests() : ValueRandomTestBase<FastRandom>(new())
 
         Limiter.Myriad.Repeat(
             "Trying to avoid bad floats.",
-            () => _BadFloats.Contains(random.Next<float>()).Assert().Is(false),
+            () => _BadFloats.Assert().ContainsNot(random.Next<float>()),
             TestContext.Current.CancellationToken
         );
     }
