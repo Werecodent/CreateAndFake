@@ -59,6 +59,7 @@ public abstract class CreateHintTestBase<T>(
                     !type.IsGenericTypeDefinition
                     && !type.Inherits(typeof(Span<>))
                     && !type.Inherits(typeof(ReadOnlySpan<>))
+                    && !type.Name.EndsWith("&", StringComparison.Ordinal)
                 )
                 {
                     result

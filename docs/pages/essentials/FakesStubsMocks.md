@@ -154,3 +154,11 @@ The special class `OutRef` is used to handle reference behavior:
 >     fake.Verify(2);
 > }
 > ```
+
+## Randomized Fakes
+
+When fakes are created by the randomizer (either directly or via [[Fake]](<xref:Werecodent.CreateAndFake.xUnit.v3.FakeAttribute>)), the behavior is only random for the first call with a given set of arguments. Subsequent calls with the same arguments return the previous value.
+
+## Injecting Stubs/Mocks
+
+Instead of directly faking a <xref:System.Type>, one can be created by calling a constructor and filling all its arguments with fakes. The <xref:Werecodent.CreateAndFake.FakerTool.Injected`1> wrapper holds such an instance with the fakes used.
