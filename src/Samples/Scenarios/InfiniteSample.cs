@@ -1,11 +1,13 @@
 ﻿using Werecodent.CreateAndFake.Design.Content;
 using Werecodent.CreateAndFake.Design.Types;
 
-namespace Werecodent.CreateAndFake.Samples.ErrorCases;
+namespace Werecodent.CreateAndFake.Samples.Scenarios;
 
-[InvalidSample, ExcludeFromCreateAndFake]
+[ValidSample, ExcludeFromCreateAndFake]
 public sealed class InfiniteSample
 {
+    public int Id { get; set; }
+
     public InfiniteSample? Hole { get; set; }
 
     public override string ToString()

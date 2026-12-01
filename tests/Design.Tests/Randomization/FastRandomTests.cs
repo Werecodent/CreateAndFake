@@ -6,22 +6,27 @@ namespace Werecodent.CreateAndFake.Design.Tests.Randomization;
 
 public sealed class FastRandomTests() : ValueRandomTestBase<FastRandom>(new())
 {
-    private static readonly double[] _BadDoubles =
+    private static readonly HashSet<double> _BadDoubles =
     [
         double.NaN,
         double.NegativeInfinity,
         double.PositiveInfinity,
     ];
 
-    private static readonly float[] _BadFloats =
+    private static readonly HashSet<float> _BadFloats =
     [
         float.NaN,
         float.NegativeInfinity,
         float.PositiveInfinity,
     ];
 
+    private static readonly HashSet<char> _BadChars =
+    [
+        .. Enumerable.Range(0xD800, 0xDFFF - 0xD800).Select(x => (char)x),
+    ];
+
     [Fact]
-    internal static void Next_InvalidValuesPossible()
+    internal static void Next_InvalidDoubleValuesPossible()
     {
         FastRandom random = new(10, false);
 
@@ -30,6 +35,13 @@ public sealed class FastRandomTests() : ValueRandomTestBase<FastRandom>(new())
             () => _BadDoubles.Contains(random.Next<double>()),
             TestContext.Current.CancellationToken
         );
+    }
+
+    [Fact]
+    internal static void Next_InvalidFloatValuesPossible()
+    {
+        FastRandom random = new(10, false);
+
         Limiter.Myriad.StallUntil(
             "Trying to create bad float.",
             () => _BadFloats.Contains(random.Next<float>()),
@@ -38,18 +50,49 @@ public sealed class FastRandomTests() : ValueRandomTestBase<FastRandom>(new())
     }
 
     [Fact]
-    internal static void Next_OnlyValidValuesPreventsInvalids()
+    internal static void Next_InvalidCharValuesPossible()
+    {
+        FastRandom random = new(10, false);
+
+        Limiter.Myriad.StallUntil(
+            "Trying to create bad char.",
+            () => _BadChars.Contains(random.Next<char>()),
+            TestContext.Current.CancellationToken
+        );
+    }
+
+    [Fact]
+    internal static void Next_OnlyValidValuesPreventsInvalidDoubles()
     {
         FastRandom random = new(10, true);
 
         Limiter.Myriad.Repeat(
             "Trying to avoid bad doubles.",
-            () => _BadDoubles.Assert().ContainsNot(random.Next<double>()),
+            () => _BadDoubles.Contains(random.Next<double>()).Assert().Is(false),
             TestContext.Current.CancellationToken
         );
+    }
+
+    [Fact]
+    internal static void Next_OnlyValidValuesPreventsInvalidFloats()
+    {
+        FastRandom random = new(10, true);
+
         Limiter.Myriad.Repeat(
             "Trying to avoid bad floats.",
-            () => _BadFloats.Assert().ContainsNot(random.Next<float>()),
+            () => _BadFloats.Contains(random.Next<float>()).Assert().Is(false),
+            TestContext.Current.CancellationToken
+        );
+    }
+
+    [Fact]
+    internal static void Next_OnlyValidValuesPreventsInvalidChars()
+    {
+        FastRandom random = new(10, true);
+
+        Limiter.Myriad.Repeat(
+            "Trying to avoid bad floats.",
+            () => _BadChars.Contains(random.Next<char>()).Assert().Is(false),
             TestContext.Current.CancellationToken
         );
     }

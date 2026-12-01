@@ -1,6 +1,4 @@
-﻿using Werecodent.CreateAndFake.Design.Exceptions;
-using Werecodent.CreateAndFake.FakerTool;
-using Werecodent.CreateAndFake.Samples.ErrorCases;
+﻿using Werecodent.CreateAndFake.FakerTool;
 using Werecodent.CreateAndFake.Samples.Scenarios;
 
 namespace Werecodent.CreateAndFake.Tests;
@@ -25,8 +23,6 @@ public static class ToolsTests
     [Theory, RandomData]
     internal static void Tools_HandlesInfinites(InfiniteSample sample)
     {
-        Tools.Mutator.Assert(x => x.Variant(sample)).Throws<ToolException>();
-
         InfiniteSample dupe = Tools.Duplicator.Copy(sample);
 
         dupe.Assert().Is(sample);
