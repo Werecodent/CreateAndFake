@@ -26,7 +26,7 @@ internal sealed class CharValueHandler : ValueHandler<char>
     protected override char Create(IRandom gen, char min, char max)
     {
         bool onlyValid =
-            gen.OnlyValidValues && (min < _lowerBoundaryMax || max > _upperBoundaryMin);
+            gen.OnlyValidValues && (min <= _lowerBoundaryMax || max >= _upperBoundaryMin);
 
         int i = 0;
         char value;

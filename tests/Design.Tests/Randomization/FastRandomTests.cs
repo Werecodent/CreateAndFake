@@ -96,6 +96,17 @@ public sealed class FastRandomTests() : ValueRandomTestBase<FastRandom>(new())
             () => _BadChars.Contains(random.Next<char>()).Assert().Is(false),
             TestContext.Current.CancellationToken
         );
+
+        _BadChars.Contains(random.Next((char)0xD7FF, (char)0xD800)).Assert().Is(false);
+        _BadChars.Contains(random.Next((char)0xDFFF, (char)0xE000)).Assert().Is(false);
+    }
+
+    [Fact]
+    internal static void Next_ForcedInvalidCharOkay()
+    {
+        FastRandom random = new(10, true);
+
+        _BadChars.Contains(random.Next((char)0xD800, (char)0xDFFF)).Assert().Is(true);
     }
 
     [Fact]
