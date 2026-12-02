@@ -16,6 +16,7 @@ internal static class SystemCompareHandlers
         new DefaultEqualityCompareHandler(typeof(RuntimeMethodHandle)),
         new ConvertCompareHandler<StringBuilder>((s, _) => s.ToString()),
         new ConvertCompareHandler<UriBuilder>((s, _) => s.Uri),
+        new ConvertCompareHandler<Uri>((u, _) => u.ToString()),
         new ConvertCompareHandler<StreamReader>((reader, _) => reader.BaseStream),
         new ConvertCompareHandler<Vector2>((v, _) => new { v.X, v.Y }),
         new ConvertCompareHandler<Vector3>(
