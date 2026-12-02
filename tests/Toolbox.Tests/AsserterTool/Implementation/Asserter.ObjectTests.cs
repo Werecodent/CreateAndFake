@@ -263,6 +263,13 @@ public sealed class AsserterObjectTests
     }
 
     [Fact]
+    internal static void Inherits_TypeToType()
+    {
+        typeof(ValueTask<string>).Assert().Inherits<ValueTask<string>>();
+        typeof(ValueTask<string>).Assert().Inherits(typeof(ValueTask<string>));
+    }
+
+    [Fact]
     internal static void InheritedBy_ChildToParent()
     {
         typeof(IParentType)
@@ -284,5 +291,12 @@ public sealed class AsserterObjectTests
         typeof(IChildType)
             .Assert(x => x.Assert().InheritedBy(typeof(IParentType)))
             .Throws<AssertException>();
+    }
+
+    [Fact]
+    internal static void InheritedBy_TypeToType()
+    {
+        typeof(ValueTask<string>).Assert().InheritedBy<ValueTask<string>>();
+        typeof(ValueTask<string>).Assert().InheritedBy(typeof(ValueTask<string>));
     }
 }
