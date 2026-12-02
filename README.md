@@ -1,6 +1,6 @@
 # <img src="docs/images/CreateAndFakeLogo.svg" height=24px title="Logo" alt="" /> Create & Fake
 
-[![[NuGet]](https://img.shields.io/nuget/v/CreateAndFake?logo=nuget)](https://www.nuget.org/packages/CreateAndFake)
+[![[NuGet]](https://img.shields.io/nuget/v/CreateAndFake?logo=nuget)](https://www.nuget.org/packages/Werecodent.CreateAndFake.Toolbox)
 [![[Build]](https://github.com/Werecodent/CreateAndFake/actions/workflows/integration.yml/badge.svg?branch=main)](https://github.com/Werecodent/CreateAndFake/actions/workflows/integration.yml)
 [![[CodeCov Coverage]](https://codecov.io/gh/Werecodent/CreateAndFake/branch/main/graph/badge.svg)](https://codecov.io/gh/Werecodent/CreateAndFake/branch/main)
 [![[GitHub Sponsors]](https://img.shields.io/github/sponsors/Werecodent?logo=githubsponsors)](https://github.com/sponsors/Werecodent)
@@ -26,7 +26,7 @@
 > }
 > ```
 
-By default, all behavior works not by reference but by value even for complex objects. Using the fluent extension methods and attributes are optional as all functionality are present in customizable tools:
+By default, all behavior works not by reference but by value even for complex objects. Smart randomization values are used for common parameter/property/field names like 'email', 'city' or 'animal'. Using the fluent extension methods and attributes are optional as all functionality are present in customizable tools:
 
 > ### Tool Use Example
 >

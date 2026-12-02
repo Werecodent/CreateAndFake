@@ -23,7 +23,7 @@
 > }
 > ```
 
-By default, all behavior works not by reference but by value even for complex objects. Using the fluent extension methods and attributes are optional as all functionality are present in customizable <xref:Werecodent.CreateAndFake.Tools>:
+By default, all behavior works not by reference but by value even for complex objects. Smart randomization values are used for common parameter/property/field names like 'email', 'city' or 'animal'. Using the fluent extension methods and attributes are optional as all functionality are present in customizable <xref:Werecodent.CreateAndFake.Tools>:
 
 > ### Tool Use Example
 > 

@@ -20,49 +20,52 @@ public enum CreatePriority
     /// <summary>Priority for <see cref="ByRefCreateHint"/>.</summary>
     ByRefHint = 2,
 
+    /// <summary>Priority for <see cref="LazyCreateHint"/>.</summary>
+    LazyHint = 3,
+
     /// <summary>Priority for <see cref="NullableCreateHint"/>.</summary>
-    NullableHint = 3,
+    NullableHint = 4,
 
     /// <summary>Priority for <see cref="SubclassCreateHint"/>.</summary>
-    SubclassHint = 4,
+    SubclassHint = 5,
 
     /// <summary>Priority for <see cref="FakeCreateHint"/>.</summary>
-    FakeHint = 5,
+    FakeHint = 6,
 
     /// <summary>Priority for <see cref="InjectedCreateHint"/>.</summary>
-    InjectedHint = 6,
+    InjectedHint = 7,
 
     /// <summary>Priority for <see cref="ComparerCreateHint"/>.</summary>
-    ComparerHint = 7,
+    ComparerHint = 8,
 
     /// <summary>Priority for <see cref="AsyncCollectionCreateHint"/>.</summary>
-    AsyncCollectionHint = 8,
+    AsyncCollectionHint = 9,
 
     /// <summary>Priority for <see cref="TaskCreateHint"/>.</summary>
-    TaskHint = 9,
+    TaskHint = 10,
 
     /// <summary>Priority for <see cref="DelegateCreateHint"/>.</summary>
-    DelegateHint = 10,
+    DelegateHint = 11,
 
     /// <summary>Priority for <see cref="SpanCreateHint"/>.</summary>
-    SpanHint = 11,
+    SpanHint = 12,
 
     /// <summary>Priority for <see cref="LegacyCollectionCreateHint"/>.</summary>
-    LegacyCollectionHint = 12,
+    LegacyCollectionHint = 13,
 
     /// <summary>Priority for <see cref="CollectionCreateHint"/>.</summary>
-    CollectionHint = 13,
+    CollectionHint = 14,
 
     /// <summary>Priority for <see cref="GenericCreateHint"/>.</summary>
-    GenericHint = 14,
+    GenericHint = 15,
 
     /// <summary>Priority for <see cref="EnumCreateHint"/>.</summary>
-    EnumHint = 15,
+    EnumHint = 16,
 
     /// <summary>Priority for <see cref="HandlerCreateHint"/>.</summary>
-    HandlerHint = 16,
+    HandlerHint = 17,
 
     /// <summary>Starting priority for custom hints that'll execute first.</summary>
     /// <remarks>Add to this priority for even higher priorities.</remarks>
-    Highest = 17,
+    Highest = 18,
 }

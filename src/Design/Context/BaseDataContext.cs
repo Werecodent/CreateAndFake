@@ -3,9 +3,9 @@ using Werecodent.CreateAndFake.Design.Randomization;
 namespace Werecodent.CreateAndFake.Design.Context;
 
 /// <summary>Bundles associated random values from data pools.</summary>
-/// <param name="gen"><inheritdoc cref="Gen" path="/summary"/></param>
-public abstract class BaseDataContext(IRandom gen)
+/// <param name="seed"><inheritdoc cref="Seed" path="/summary"/></param>
+public abstract class BaseDataContext(int seed)
 {
-    /// <inheritdoc cref="IRandom" />
-    protected IRandom Gen { get; } = gen ?? throw new ArgumentNullException(nameof(gen));
+    /// <inheritdoc cref="IRandom.InitialSeed" />
+    protected internal int Seed { get; } = seed;
 }

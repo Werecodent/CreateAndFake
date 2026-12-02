@@ -105,7 +105,11 @@ Provided are three default implementations:
 
 [Tools.Gen](<xref:Werecodent.CreateAndFake.ToolSet.Gen?displayProperty=nameWithType>) provides the core instance used by the framework.
 
-## Determinism
+### Smart Randomization
+
+The <xref:Werecodent.CreateAndFake.Design.Randomization.DataRandom> is automatically incorporated into the framework and enhances randomization by using related values for common parameter/property/field names. Such as setting `Sunny` to `FirstName`, `Axolotl` to `_animal` or `4826 Leather Way` to `street`. 
+
+### Determinism
 
 Providing an initial seed in the [Configuration](~/pages/introduction/Configuration.md) and using the <xref:Werecodent.CreateAndFake.Design.Randomization.SeededRandom> enables one to get the same random numbers generated between runs, appearing random but giving consistent results:
 

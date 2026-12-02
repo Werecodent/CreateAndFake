@@ -6,8 +6,7 @@ using Werecodent.CreateAndFake.Design.Extensions;
 namespace Werecodent.CreateAndFake.Design.Randomization;
 
 /// <summary>Collects random predefined values to use for data generation.</summary>
-/// <param name="gen"><inheritdoc cref="IRandom" path="/summary"/></param>
-public sealed class DataRandom(IRandom gen)
+public sealed class DataRandom
 {
     /// <summary>Supported searchable names for values.</summary>
     private static readonly FrozenDictionary<string, Func<DataRandom, string>> _Matcher =
@@ -17,7 +16,19 @@ public sealed class DataRandom(IRandom gen)
             { "MIDDLENAME", dat => dat.Person.MiddleName },
             { "LASTNAME", dat => dat.Person.LastName },
             { "FULLNAME", dat => dat.Person.FullName },
+            { "NICKNAME", dat => dat.Person.NickName },
             { "INITIALS", dat => dat.Person.Initials },
+            { "USERNAME", dat => dat.Person.UserName },
+            { "EMAIL", dat => dat.Person.Email },
+            { "STREETNUMBER", dat => dat.Address.StreetNumber },
+            { "STREETNAME", dat => dat.Address.StreetName },
+            { "STREET", dat => dat.Address.Street },
+            { "CITY", dat => dat.Address.City },
+            { "STATE", dat => dat.Address.State },
+            { "STATEABBREVIATION", dat => dat.Address.StateAbbreviation },
+            { "ZIPCODE", dat => dat.Address.ZipCode },
+            { "ANIMAL", dat => dat.Favorites.Animal },
+            { "MATERIAL", dat => dat.Favorites.Material },
         }
             .SelectMany(pair => new[] { pair, new("GET" + pair.Key, pair.Value) })
             .ToFrozenDictionary();
@@ -26,10 +37,33 @@ public sealed class DataRandom(IRandom gen)
     internal static IEnumerable<string> SupportedProperties { get; } = _Matcher.Keys.ToFrozenSet();
 
     /// <inheritdoc cref="Person"/>
-    private readonly Lazy<PersonContext> _person = new(() => new PersonContext(gen));
+    private readonly Lazy<PersonContext> _person;
+
+    /// <inheritdoc cref="Address"/>
+    private readonly Lazy<AddressContext> _address;
+
+    /// <inheritdoc cref="Favorites"/>
+    private readonly Lazy<FavoriteContext> _favorites;
 
     /// <inheritdoc cref="PersonContext"/>
     public PersonContext Person => _person.Value;
+
+    /// <inheritdoc cref="AddressContext"/>
+    public AddressContext Address => _address.Value;
+
+    /// <inheritdoc cref="FavoriteContext"/>
+    public FavoriteContext Favorites => _favorites.Value;
+
+    /// <summary>Collects random predefined values to use for data generation.</summary>
+    /// <param name="gen"><inheritdoc cref="IRandom" path="/summary"/></param>
+    public DataRandom(IRandom gen)
+    {
+        ArgumentGuard.ThrowIfNull(gen);
+
+        _person = new(() => new PersonContext(gen.Next<int>()));
+        _address = new(() => new AddressContext(gen.Next<int>()));
+        _favorites = new(() => new FavoriteContext(gen.Next<int>()));
+    }
 
     /// <summary>Searches for an identifying value representing the <paramref name="property"/>.</summary>
     /// <param name="property">Property with the name to find a value for.</param>

@@ -23,43 +23,46 @@ public enum CopyPriority
     /// <summary>Priority for <see cref="CloneableCopyHint"/>.</summary>
     CloneableHint = 3,
 
+    /// <summary>Priority for <see cref="LazyCopyHint"/>.</summary>
+    LazyHint = 4,
+
     /// <summary>Priority for <see cref="StreamCopyHint"/>.</summary>
-    StreamHint = 4,
+    StreamHint = 5,
 
     /// <summary>Priority for <see cref="CollectionCopyHint"/>.</summary>
-    CollectionHint = 5,
+    CollectionHint = 6,
 
     /// <summary>Priority for <see cref="ImmutableCollectionCopyHint"/>.</summary>
-    ImmutableCollectionHint = 6,
+    ImmutableCollectionHint = 7,
 
     /// <summary>Priority for <see cref="FrozenCollectionCopyHint"/>.</summary>
-    FrozenCollectionHint = 7,
+    FrozenCollectionHint = 8,
 
     /// <summary>Priority for <see cref="AsyncCollectionCopyHint"/>.</summary>
-    AsyncCollectionHint = 8,
+    AsyncCollectionHint = 9,
 
     /// <summary>Priority for <see cref="AsyncDesignCopyHint"/>.</summary>
-    AsyncDesignHint = 9,
+    AsyncDesignHint = 10,
 
     /// <summary>Priority for <see cref="BasicCopyHint"/>.</summary>
-    BasicHint = 10,
+    BasicHint = 11,
 
     /// <summary>Priority for <see cref="DuplicatableCopyHint"/>.</summary>
-    DuplicatableHint = 11,
+    DuplicatableHint = 12,
 
     /// <summary>Priority for <see cref="DeepCloneableCopyHint"/>.</summary>
-    DeepCloneableHint = 12,
+    DeepCloneableHint = 13,
 
     /// <summary>Priority for <see cref="ValueTaskCopyHint"/>.</summary>
-    ValueTaskHint = 13,
+    ValueTaskHint = 14,
 
     /// <summary>Priority for <see cref="TaskCopyHint"/>.</summary>
-    TaskHint = 14,
+    TaskHint = 15,
 
     /// <summary>Priority for <see cref="HandlerCopyHint"/>.</summary>
-    HandlerHint = 15,
+    HandlerHint = 16,
 
     /// <summary>Starting priority for custom hints that'll execute first.</summary>
     /// <remarks>Add to this priority for even higher priorities.</remarks>
-    Highest = 16,
+    Highest = 17,
 }
