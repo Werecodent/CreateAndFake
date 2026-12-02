@@ -39,3 +39,6 @@ Reference the wanted package using NuGet by following these instructions:
     <Using Include="Werecodent.CreateAndFake.{UnitTestFramework}" />
   </ItemGroup>
   ```
+
+> [!TIP]
+> [Sharp Project Starter](https://github.com/Werecodent/SharpProjectStarter) is an example template with `Create & Fake` setup.
