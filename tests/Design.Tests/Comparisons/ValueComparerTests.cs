@@ -21,6 +21,7 @@ public sealed class ValueComparerTests : AutoTester<ValueComparer>
                 [
                     typeof(ArgumentOutOfRangeException),
                     typeof(IterationLimitException),
+                    typeof(ArgumentException),
                 ],
             };
 

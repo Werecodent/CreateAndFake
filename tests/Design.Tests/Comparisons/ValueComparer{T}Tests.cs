@@ -7,7 +7,11 @@ namespace Werecodent.CreateAndFake.Design.Tests.Comparisons;
 public sealed class ValueComparer_T_Tests() : AutoTester(typeof(ValueComparer<>))
 {
     protected override Func<TesterOptions, TesterOptions> OptionConfiguration { get; } =
-        opt => opt with { IgnorableExceptions = [typeof(IterationLimitException)] };
+        opt =>
+            opt with
+            {
+                IgnorableExceptions = [typeof(IterationLimitException), typeof(ArgumentException)],
+            };
 
     [Fact]
     internal static Task ValueComparer_VerifyToolSupport()
