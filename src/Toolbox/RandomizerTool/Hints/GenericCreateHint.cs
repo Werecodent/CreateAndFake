@@ -21,6 +21,8 @@ public sealed class GenericCreateHint : CreateHint
 
         if (type?.IsGenericTypeDefinition ?? false)
         {
+            Exception? lastException = null;
+
             int i = 0;
             foreach (Type defined in GenericResolver.CreateConcreteGenerics(type, randomizer))
             {
@@ -39,13 +41,14 @@ public sealed class GenericCreateHint : CreateHint
                         )
                     );
                 }
-                catch (CreateAndFakeException)
+                catch (CreateAndFakeException e)
                 {
-                    // Try next type.
+                    lastException = e;
                 }
             }
             throw new UnsupportedException(
-                $"Could not create generic '{GenericConverter.ExpandName(type)}'."
+                $"Could not create generic '{GenericConverter.ExpandName(type)}'. Last exception attached.",
+                lastException
             );
         }
         else

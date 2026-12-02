@@ -1,6 +1,7 @@
 using Werecodent.CreateAndFake.Design.Types;
+using Werecodent.CreateAndFake.ExtractorTool.Engine;
 
-namespace Werecodent.CreateAndFake.ExtractorTool.Engine;
+namespace Werecodent.CreateAndFake.ExtractorTool.Handlers;
 
 /// <summary>Handles extraction of the <see cref="ITypeSupporter.SupportedType"/>.</summary>
 public interface IExtractHandler : ITypeSupporter

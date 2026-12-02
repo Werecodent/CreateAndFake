@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using Werecodent.CreateAndFake.Design;
 using Werecodent.CreateAndFake.Design.Randomization;
 using Werecodent.CreateAndFake.FakerTool;
@@ -6,36 +6,19 @@ using Werecodent.CreateAndFake.FakerTool.Proxy;
 using Werecodent.CreateAndFake.Faking;
 using Werecodent.CreateAndFake.RandomizerTool.Engine;
 
-namespace Werecodent.CreateAndFake.RandomizerTool.Hints;
+namespace Werecodent.CreateAndFake.RandomizerTool.GenericHandlers;
 
-/// <summary>Handles randomizing <see cref="Fake{T}"/> instances for <see cref="IRandomizer"/>.</summary>
-public sealed class FakeCreateHint : CreateHint
+/// <summary>Handles creation of <see cref="Fake{T}"/> instances.</summary>
+internal sealed class FakeCreateHandler : ICreateGenericHandler
 {
     /// <inheritdoc/>
-    public override int EnginePriority => (int)CreatePriority.FakeHint;
+    public Type? SupportedType => typeof(Fake<>);
 
     /// <inheritdoc/>
-    public override IEnumerable<Type> SupportedTypes => [];
-
-    /// <inheritdoc/>
-    public override CreateHintResult TryToCreate(Type type, IRandomizerChainer randomizer)
+    public object? CreateSupported(Type type, IRandomizerChainer randomizer)
     {
-        ArgumentGuard.ThrowIfNull(randomizer);
+        ArgumentGuard.ThrowIfNull(type, randomizer);
 
-        if (type.Inherits(typeof(Fake<>)))
-        {
-            return new(Create(type, randomizer));
-        }
-        else
-        {
-            return CreateHintResult.None;
-        }
-    }
-
-    /// <returns>The randomized instance.</returns>
-    /// <inheritdoc cref="CreateHint.TryToCreate"/>
-    private static Fake Create(Type type, IRandomizerChainer randomizer)
-    {
         Type target = type.GetGenericArguments().Single();
 
         Lock resultLock = new();

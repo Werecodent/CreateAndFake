@@ -12,10 +12,10 @@ public sealed class ToolboxTests : AssemblyTester
     [Fact]
     internal static async Task Toolbox_TestIndividual()
     {
-        for (int i = 0; i < 100; i++)
+        for (int i = 0; i < 1000; i++)
         {
             await Tools.Tester.VerifyToolSetSupportAsync(
-                [typeof(Func<DataSample>)],
+                [typeof(UriBuilder)],
                 TestContext.Current.CancellationToken
             );
         }

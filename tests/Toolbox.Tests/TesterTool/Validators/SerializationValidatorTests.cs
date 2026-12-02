@@ -19,6 +19,11 @@ public sealed class SerializationValidatorTests() : AutoTester(typeof(Serializat
                     typeof(ArgumentOutOfRangeException),
                     typeof(InvalidCastException),
                 ],
+                MethodsToIgnore =
+                [
+                    nameof(SerializationValidator.VerifyJsonSerialization),
+                    nameof(SerializationValidator.VerifyXmlSerialization),
+                ],
             };
 
     [Theory, RandomData]

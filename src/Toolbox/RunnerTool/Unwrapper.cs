@@ -38,6 +38,10 @@ internal static class Unwrapper
                 nameof(methodReturnType)
             );
         }
+        else if (result is Type)
+        {
+            return result;
+        }
 
         TypeDescriber describer = TypeDescriber.For(result);
 

@@ -1,38 +1,22 @@
-﻿using System.Reflection;
+using System.Reflection;
 using Werecodent.CreateAndFake.Design;
+using Werecodent.CreateAndFake.Design.Exceptions;
 using Werecodent.CreateAndFake.FakerTool;
 using Werecodent.CreateAndFake.RandomizerTool.Engine;
 
-namespace Werecodent.CreateAndFake.RandomizerTool.Hints;
+namespace Werecodent.CreateAndFake.RandomizerTool.GenericHandlers;
 
-/// <summary>Handles randomizing injected dummies for <see cref="IRandomizer"/>.</summary>
-public sealed class InjectedCreateHint : CreateHint
+/// <summary>Handles creation of <see cref="Injected{T}"/> instances.</summary>
+internal sealed class InjectedCreateHandler : ICreateGenericHandler
 {
     /// <inheritdoc/>
-    public override int EnginePriority => (int)CreatePriority.InjectedHint;
+    public Type? SupportedType => typeof(Injected<>);
 
     /// <inheritdoc/>
-    public override IEnumerable<Type> SupportedTypes => [];
-
-    /// <inheritdoc/>
-    public override CreateHintResult TryToCreate(Type type, IRandomizerChainer randomizer)
+    public object? CreateSupported(Type type, IRandomizerChainer randomizer)
     {
-        ArgumentGuard.ThrowIfNull(randomizer);
+        ArgumentGuard.ThrowIfNull(type, randomizer);
 
-        if (type.Inherits(typeof(Injected<>)))
-        {
-            return new(Create(type, randomizer));
-        }
-        else
-        {
-            return CreateHintResult.None;
-        }
-    }
-
-    /// <returns>The randomized instance.</returns>
-    /// <inheritdoc cref="CreateHint.TryToCreate"/>
-    private static object Create(Type type, IRandomizerChainer randomizer)
-    {
         Type target = type.GetGenericArguments().Single();
 
         ConstructorInfo? maker = FindConstructor(target, randomizer, BindingFlags.Public)
@@ -57,7 +41,7 @@ public sealed class InjectedCreateHint : CreateHint
         }
         else
         {
-            throw new InvalidOperationException($"No constructors found on type '{target}'.");
+            throw new ToolException($"No constructors found on type '{target}'.");
         }
     }
 

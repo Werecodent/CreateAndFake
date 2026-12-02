@@ -16,6 +16,11 @@ public sealed class UnsupportedException : CreateAndFakeException
     public UnsupportedException(string? message)
         : base(BuildMessage("Case not supported by the framework.", message)) { }
 
+    /// <inheritdoc cref="UnsupportedException"/>
+    /// <inheritdoc/>
+    public UnsupportedException(string? message, Exception? innerException)
+        : base(BuildMessage("Case not supported by the framework.", message), innerException) { }
+
     /// <inheritdoc/>
 #if NET5_0_OR_GREATER
     [Obsolete("ISerializable has been disabled.", DiagnosticId = "SYSLIB0051")]

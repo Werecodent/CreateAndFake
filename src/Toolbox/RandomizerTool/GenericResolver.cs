@@ -30,6 +30,7 @@ internal static class GenericResolver
         typeof(double),
         typeof(string),
         typeof(TimeSpan),
+        typeof(IComparable),
     ];
 
     /// <summary>Types to not use found direct implementations.</summary>
