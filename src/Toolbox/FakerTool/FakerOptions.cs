@@ -18,7 +18,13 @@ public sealed record FakerOptions : ToolHintOptions<FakerOptions, IFakeHint>
     /// <inheritdoc cref="IValuer"/>
     public required IValuer Valuer { get; init; }
 
+    /// <summary>If set, will call the specified base constructor when creating the fake.</summary>
+    /// <remarks>The default constructor (or one specified by a hint) is used when not set.</remarks>
+    /// <value><see langword="null"/></value>
+    public FakeInitializer? Initializer { get; init; } = null;
+
     /// <summary>If set, controls the default behavior for fake calls.</summary>
+    /// <remarks>Given the called method with the data passed to it.</remarks>
     /// <value><see langword="null"/></value>
     internal Func<MethodInfo, CallData, Behavior>? FakeDefaultGenerator { get; init; } = null;
 

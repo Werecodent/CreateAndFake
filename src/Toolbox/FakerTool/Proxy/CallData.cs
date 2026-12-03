@@ -109,8 +109,7 @@ internal sealed class CallData(
         return new CallData(_methodName, _generics, [.. _args], _options);
     }
 
-    /// <summary>Converts <see langword="this"/> to a <see langword="string"/>.</summary>
-    /// <returns><see langword="string"/> representation of <see langword="this"/>.</returns>
+    /// <inheritdoc/>
     public override string ToString()
     {
         string gen =

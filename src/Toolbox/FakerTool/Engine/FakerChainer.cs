@@ -1,5 +1,6 @@
 using Werecodent.CreateAndFake.Design;
 using Werecodent.CreateAndFake.Design.Tooling;
+using Werecodent.CreateAndFake.FakerTool.Proxy;
 
 namespace Werecodent.CreateAndFake.FakerTool.Engine;
 
@@ -41,6 +42,12 @@ public sealed class FakerChainer
     }
 
     /// <inheritdoc/>
+    public Fake<T> Mock<T>(FakerMod? optionConfiguration)
+    {
+        return Mock<T>([], optionConfiguration);
+    }
+
+    /// <inheritdoc/>
     public Fake<T> Mock<T>(IEnumerable<Type> interfaces, FakerMod? optionConfiguration)
     {
         return new Fake<T>(Engine.Mock(typeof(T), interfaces, GetSubChainer(optionConfiguration)));
@@ -50,6 +57,12 @@ public sealed class FakerChainer
     public Fake Mock(Type parent, params IEnumerable<Type> interfaces)
     {
         return Mock(parent, interfaces, null);
+    }
+
+    /// <inheritdoc/>
+    public Fake Mock(Type parent, FakerMod? optionConfiguration)
+    {
+        return Mock(parent, [], optionConfiguration);
     }
 
     /// <inheritdoc/>
@@ -65,6 +78,12 @@ public sealed class FakerChainer
     }
 
     /// <inheritdoc/>
+    public Fake<T> Stub<T>(FakerMod? optionConfiguration)
+    {
+        return Stub<T>([], optionConfiguration);
+    }
+
+    /// <inheritdoc/>
     public Fake<T> Stub<T>(IEnumerable<Type> interfaces, FakerMod? optionConfiguration)
     {
         Fake<T> fake = Mock<T>(interfaces, optionConfiguration);
@@ -76,6 +95,12 @@ public sealed class FakerChainer
     public Fake Stub(Type parent, params IEnumerable<Type> interfaces)
     {
         return Stub(parent, interfaces, null);
+    }
+
+    /// <inheritdoc/>
+    public Fake Stub(Type parent, FakerMod? optionConfiguration)
+    {
+        return Stub(parent, [], optionConfiguration);
     }
 
     /// <inheritdoc/>
@@ -112,6 +137,24 @@ public sealed class FakerChainer
     )
     {
         return Engine.InjectStubs<T>(values, GetSubChainer(optionConfiguration));
+    }
+
+    /// <inheritdoc/>
+    public IFaked CreateFake<T>(IEnumerable<Type> interfaces, FakerMod? optionConfiguration = null)
+    {
+        FakerOptions localOptions = optionConfiguration?.Invoke(Options) ?? Options;
+        return (IFaked)Subclasser.Create<T>(localOptions, interfaces)!;
+    }
+
+    /// <inheritdoc/>
+    public IFaked CreateFake(
+        Type parent,
+        IEnumerable<Type> interfaces,
+        FakerMod? optionConfiguration = null
+    )
+    {
+        FakerOptions localOptions = optionConfiguration?.Invoke(Options) ?? Options;
+        return Subclasser.Create(parent, localOptions, interfaces);
     }
 
     /// <inheritdoc/>

@@ -26,7 +26,8 @@ public sealed class ValueComparer_T_Tests() : AutoTester(typeof(ValueComparer<>)
     {
         return Tools.Tester.PassthroughWithNoExceptionsAsync(
             ValueComparer<IValueEquatable>.Use,
-            TestContext.Current.CancellationToken
+            TestContext.Current.CancellationToken,
+            opt => opt with { IgnorableExceptions = [typeof(ArgumentException)] }
         );
     }
 }

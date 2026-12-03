@@ -30,6 +30,9 @@ public interface IFaker : IHintTool<FakerOptions, IFakeHint>
     /// /// <inheritdoc cref="Mock{T}(IEnumerable{Type},FakerMod)"/>
     Fake<T> Mock<T>(params IEnumerable<Type> interfaces);
 
+    /// /// <inheritdoc cref="Mock{T}(IEnumerable{Type},FakerMod)"/>
+    Fake<T> Mock<T>(FakerMod? optionConfiguration);
+
     /// <typeparam name="T"><see cref="Type"/> being faked.</typeparam>
     /// <inheritdoc cref="Mock(Type,IEnumerable{Type},FakerMod)"/>
     Fake<T> Mock<T>(IEnumerable<Type> interfaces, FakerMod? optionConfiguration);
@@ -37,12 +40,18 @@ public interface IFaker : IHintTool<FakerOptions, IFakeHint>
     /// <inheritdoc cref="Mock(Type,IEnumerable{Type},FakerMod)"/>
     Fake Mock(Type parent, params IEnumerable<Type> interfaces);
 
+    /// <inheritdoc cref="Mock(Type,IEnumerable{Type},FakerMod)"/>
+    Fake Mock(Type parent, FakerMod? optionConfiguration);
+
     /// <summary>Creates a strict fake where calls fail unless set up.</summary>
     /// <inheritdoc cref="Stub(Type,IEnumerable{Type},FakerMod)"/>
     Fake Mock(Type parent, IEnumerable<Type> interfaces, FakerMod? optionConfiguration);
 
-    /// /// <inheritdoc cref="Stub{T}(IEnumerable{Type},FakerMod)"/>
+    /// <inheritdoc cref="Stub{T}(IEnumerable{Type},FakerMod)"/>
     Fake<T> Stub<T>(params IEnumerable<Type> interfaces);
+
+    /// <inheritdoc cref="Stub{T}(IEnumerable{Type},FakerMod)"/>
+    Fake<T> Stub<T>(FakerMod? optionConfiguration);
 
     /// <typeparam name="T"><see cref="Type"/> being faked.</typeparam>
     /// <inheritdoc cref="Stub(Type,IEnumerable{Type},FakerMod)"/>
@@ -50,6 +59,9 @@ public interface IFaker : IHintTool<FakerOptions, IFakeHint>
 
     /// <inheritdoc cref="Stub(Type,IEnumerable{Type},FakerMod)"/>
     Fake Stub(Type parent, params IEnumerable<Type> interfaces);
+
+    /// <inheritdoc cref="Stub(Type,IEnumerable{Type},FakerMod)"/>
+    Fake Stub(Type parent, FakerMod? optionConfiguration);
 
     /// <summary>Creates a loose fake with a base default implementation.</summary>
     /// <param name="parent">Type being faked.</param>

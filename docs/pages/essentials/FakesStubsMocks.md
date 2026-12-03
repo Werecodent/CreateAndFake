@@ -10,7 +10,7 @@ For the framework, refer to the following definitions for faked objects:
 > * `Stub` - Loose fake where calls return defaults if not set up.
 > * `Mock` - Strict fake where calls throw exceptions if not set up.
 
-The <xref:Werecodent.CreateAndFake.FakerTool.Faker> tool provides mocks and stubs, while the <xref:Werecodent.CreateAndFake.RandomizerTool.Randomizer> tool can create randomized fakes via <xref:Werecodent.CreateAndFake.FakerTool.Fake`1> wrappers. Access the faked instance itself via  <xref:Werecodent.CreateAndFake.FakerTool.Fake`1.Dummy?displayProperty=nameWithType>.
+The <xref:Werecodent.CreateAndFake.FakerTool.Faker> tool provides mocks and stubs, while the <xref:Werecodent.CreateAndFake.RandomizerTool.Randomizer> tool can create randomized fakes via <xref:Werecodent.CreateAndFake.FakerTool.Fake`1> wrappers. Access the faked instance itself via <xref:Werecodent.CreateAndFake.FakerTool.Fake`1.Dummy?displayProperty=nameWithType>.
 
 The following test attributes are available as a part of test method generation that can be attached directly to the wanted type:
 
@@ -154,6 +154,10 @@ The special class `OutRef` is used to handle reference behavior:
 >     fake.Verify(2);
 > }
 > ```
+
+## Setting a Constructor
+
+When composing fakes, the <xref:Werecodent.CreateAndFake.FakerTool.Faker> will use the constructor with the fewest parameters, providing the default value for any present. In cases where this does not work or is not wanted, <xref:Werecodent.CreateAndFake.FakerTool.FakerOptions.Initializer?displayProperty=nameWithType> can be set with the constructor and arguments to use.
 
 ## Randomized Fakes
 

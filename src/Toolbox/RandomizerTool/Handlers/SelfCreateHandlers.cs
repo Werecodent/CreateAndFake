@@ -91,6 +91,7 @@ internal static class SelfCreateHandlers
             CreateRandomOptionsBase<FakerOptions>(rand) with
             {
                 Hints = [],
+                Initializer = null,
                 NestedOptions = null,
                 IncludeFoundHints = false,
                 FakeDefaultGenerator = null,

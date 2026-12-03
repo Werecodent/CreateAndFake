@@ -4,6 +4,7 @@ using Werecodent.CreateAndFake.FakerTool.Proxy;
 namespace Werecodent.CreateAndFake.FakerTool.Engine;
 
 /// <inheritdoc/>
+/// <remarks>Data represents if further setup should be terminated.</remarks>
 public sealed class SetupHintResult : HintResult<bool>
 {
     /// <summary>For when a hint doesn't support a type or fails to fake it.</summary>

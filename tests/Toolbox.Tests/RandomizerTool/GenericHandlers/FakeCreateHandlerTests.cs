@@ -21,6 +21,12 @@ public sealed class FakeCreateHandlerTests() : AutoTester(typeof(FakeCreateHandl
         sample.Assert(x => x.WriteValue(data)).ThrowsNoException();
     }
 
+    [Fact]
+    internal static void CreateSupported_WhyFakeNoWork()
+    {
+        Tools.Faker.Stub<Holder<string>>().Assert().IsNotNull();
+    }
+
     [Theory, RandomData]
     internal static void CreateSupported_GenericsCovered([Fake] GenericSample<string> sample)
     {

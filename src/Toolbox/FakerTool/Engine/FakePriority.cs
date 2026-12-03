@@ -23,7 +23,13 @@ public enum FakePriority
     /// <summary>Priority for <see cref="DisposableFakeHint"/>.</summary>
     DisposableHint = 3,
 
+    /// <summary>Priority for <see cref="HandlerFakeHint"/>.</summary>
+    HandlerHint = 4,
+
+    /// <summary>Priority for <see cref="InitializedFakeHint"/>.</summary>
+    InitializedHint = 5,
+
     /// <summary>Starting priority for custom hints that'll execute first.</summary>
     /// <remarks>Add to this priority for even higher priorities.</remarks>
-    Highest = 4,
+    Highest = 6,
 }

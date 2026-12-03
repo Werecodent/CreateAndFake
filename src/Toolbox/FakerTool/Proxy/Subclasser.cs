@@ -1,5 +1,6 @@
 ﻿using System.Reflection;
 using Werecodent.CreateAndFake.Design;
+using Werecodent.CreateAndFake.Design.Exceptions;
 using Werecodent.CreateAndFake.Design.Tooling;
 using Werecodent.CreateAndFake.Design.Types;
 
@@ -107,6 +108,7 @@ internal static class Subclasser
     /// <param name="options">Configured options being used by the tool.</param>
     /// <param name="interfaces">Extra interfaces to implement.</param>
     /// <returns>An instance of the created child type.</returns>
+    /// <exception cref="ConstructorIssueException">Upon construction failure.</exception>
     public static IFaked Create(
         Type parent,
         FakerOptions options,
@@ -115,11 +117,27 @@ internal static class Subclasser
     {
         ArgumentGuard.ThrowIfNull(options);
 
-        return (IFaked)
-            Activator.CreateInstance(
-                CreateInfo(parent, interfaces).AsType(),
-                [new FakeMetaProvider(options.Gen.Next<int>(), options)]
-            )!;
+        Type fakeType = CreateInfo(parent, interfaces).AsType();
+
+        ConstructorInfo constructor = options.Initializer?.Constructor
+            ?? fakeType.GetConstructors().OrderBy(c => c.GetParameters().Length).First();
+
+        object?[] args =
+        [
+            .. (
+                options.Initializer?.Args
+                ?? constructor.GetParameters().Skip(1).Select(_ => (object?)null)
+            ).Prepend(new FakeMetaProvider(options.Gen.Next<int>(), options)),
+        ];
+
+        try
+        {
+            return (IFaked)Activator.CreateInstance(fakeType, args)!;
+        }
+        catch (Exception e)
+        {
+            throw new ConstructorIssueException(fakeType, parent, e);
+        }
     }
 
     /// <summary>Creates a subclass of the given type.</summary>

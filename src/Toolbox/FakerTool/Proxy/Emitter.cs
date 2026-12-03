@@ -292,27 +292,58 @@ internal static class Emitter
     /// <returns>Info for the meta provider field.</returns>
     private static FieldBuilder SetupConstructor(TypeBuilder newType, Type parent)
     {
-        ConstructorInfo? baseConstructor = parent
-            .GetConstructors(_MemberFinder)
-            .SingleOrDefault(c => c.GetParameters().Length == 0);
-
         FieldBuilder backingField = newType.DefineField(
             "_" + nameof(IFaked.FakeMeta),
             MetaType,
             FieldAttributes.Private | FieldAttributes.InitOnly
         );
 
+        int count = 0;
+        foreach (ConstructorInfo constructor in TypeDescriber.For(parent).Constructors.Visible)
+        {
+            count++;
+            ImplementConstructorBehavior(newType, constructor, backingField);
+        }
+
+        if (count == 0)
+        {
+            ImplementConstructorBehavior(newType, null, backingField);
+        }
+
+        return backingField;
+    }
+
+    /// <summary>Implements the constructor.</summary>
+    /// <param name="newType">Dynamic type being created.</param>
+    /// <param name="baseConstructor">Constructor on the base to call.</param>
+    /// <param name="backingField">Info for the meta provider field.</param>
+    private static void ImplementConstructorBehavior(
+        TypeBuilder newType,
+        ConstructorInfo? baseConstructor,
+        FieldBuilder backingField
+    )
+    {
         ConstructorBuilder constructor = newType.DefineConstructor(
             MethodAttributes.Public,
             CallingConventions.HasThis,
-            [MetaType]
+            baseConstructor
+                ?.GetParameters()
+                .Select(p => p.ParameterType)
+                .Prepend(MetaType)
+                .ToArray()
+                ?? [MetaType]
         );
         {
-            // base();
             ILGenerator gen = constructor.GetILGenerator();
+
+            // base(0..x);
             if (baseConstructor != null)
             {
                 gen.Emit(OpCodes.Ldarg_0);
+                for (int i = 0; i < baseConstructor.GetParameters().Length; i++)
+                {
+                    gen.Emit(OpCodes.Ldarg, i + 2);
+                }
                 gen.Emit(OpCodes.Call, baseConstructor);
             }
 
@@ -322,8 +353,6 @@ internal static class Emitter
             gen.Emit(OpCodes.Stfld, backingField);
             gen.Emit(OpCodes.Ret);
         }
-
-        return backingField;
     }
 
     /// <summary>Hooks up the fake behavior mechanism for the new type.</summary>
