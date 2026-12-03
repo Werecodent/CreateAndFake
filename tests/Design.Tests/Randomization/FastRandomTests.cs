@@ -23,7 +23,7 @@ public sealed class FastRandomTests() : ValueRandomTestBase<FastRandom>(new())
 
     private static readonly HashSet<char> _BadChars =
     [
-        .. Enumerable.Range(0xD800, 0xDFFF - 0xD800).Select(x => (char)x),
+        .. Enumerable.Range(0xD800, 0xDFFF - 0xD800 + 1).Select(x => (char)x),
     ];
 
     [Fact]
@@ -61,14 +61,14 @@ public sealed class FastRandomTests() : ValueRandomTestBase<FastRandom>(new())
             TestContext.Current.CancellationToken
         );
 
-        Limiter.Score.Repeat(
-            "Trying to avoid bad floats.",
-            () => _BadChars.Contains(random.Next((char)0xD7FF, (char)0xD800)).Assert().Is(true),
+        Limiter.Score.StallUntil(
+            "Trying to create bad char.",
+            () => _BadChars.Contains(random.Next((char)0xD7FF, (char)0xD800)),
             TestContext.Current.CancellationToken
         );
-        Limiter.Score.Repeat(
-            "Trying to avoid bad floats.",
-            () => _BadChars.Contains(random.Next((char)0xDFFF, (char)0xE000)).Assert().Is(true),
+        Limiter.Score.StallUntil(
+            "Trying to create bad char.",
+            () => _BadChars.Contains(random.Next((char)0xDFFF, (char)0xE000)),
             TestContext.Current.CancellationToken
         );
     }
@@ -103,18 +103,18 @@ public sealed class FastRandomTests() : ValueRandomTestBase<FastRandom>(new())
         FastRandom random = new(10, true);
 
         Limiter.Myriad.Repeat(
-            "Trying to avoid bad floats.",
+            "Trying to avoid bad chars.",
             () => _BadChars.Contains(random.Next<char>()).Assert().Is(false),
             TestContext.Current.CancellationToken
         );
 
         Limiter.Score.Repeat(
-            "Trying to avoid bad floats.",
+            "Trying to avoid bad chars.",
             () => _BadChars.Contains(random.Next((char)0xD7FF, (char)0xD800)).Assert().Is(false),
             TestContext.Current.CancellationToken
         );
         Limiter.Score.Repeat(
-            "Trying to avoid bad floats.",
+            "Trying to avoid bad chars.",
             () => _BadChars.Contains(random.Next((char)0xDFFF, (char)0xE000)).Assert().Is(false),
             TestContext.Current.CancellationToken
         );
