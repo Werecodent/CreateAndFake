@@ -60,6 +60,17 @@ public sealed class FastRandomTests() : ValueRandomTestBase<FastRandom>(new())
             () => _BadChars.Contains(random.Next<char>()),
             TestContext.Current.CancellationToken
         );
+
+        Limiter.Score.Repeat(
+            "Trying to avoid bad floats.",
+            () => _BadChars.Contains(random.Next((char)0xD7FF, (char)0xD800)).Assert().Is(true),
+            TestContext.Current.CancellationToken
+        );
+        Limiter.Score.Repeat(
+            "Trying to avoid bad floats.",
+            () => _BadChars.Contains(random.Next((char)0xDFFF, (char)0xE000)).Assert().Is(true),
+            TestContext.Current.CancellationToken
+        );
     }
 
     [Fact]

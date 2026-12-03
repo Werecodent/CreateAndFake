@@ -39,7 +39,7 @@ public sealed class Faker(FakerOptions options) : IFaker
     /// <inheritdoc/>
     public Fake<T> Mock<T>(FakerMod? optionConfiguration)
     {
-        return Mock<T>([], optionConfiguration);
+        return new FakerChainer(Options, _Engine).Mock<T>(optionConfiguration);
     }
 
     /// <inheritdoc/>
@@ -57,7 +57,7 @@ public sealed class Faker(FakerOptions options) : IFaker
     /// <inheritdoc/>
     public Fake Mock(Type parent, FakerMod? optionConfiguration)
     {
-        return Mock(parent, [], optionConfiguration);
+        return new FakerChainer(Options, _Engine).Mock(parent, optionConfiguration);
     }
 
     /// <inheritdoc/>
@@ -75,7 +75,7 @@ public sealed class Faker(FakerOptions options) : IFaker
     /// <inheritdoc/>
     public Fake<T> Stub<T>(FakerMod? optionConfiguration)
     {
-        return Stub<T>([], optionConfiguration);
+        return new FakerChainer(Options, _Engine).Stub<T>(optionConfiguration);
     }
 
     /// <inheritdoc/>
@@ -93,7 +93,7 @@ public sealed class Faker(FakerOptions options) : IFaker
     /// <inheritdoc/>
     public Fake Stub(Type parent, FakerMod? optionConfiguration)
     {
-        return Stub(parent, [], optionConfiguration);
+        return new FakerChainer(Options, _Engine).Stub(parent, optionConfiguration);
     }
 
     /// <inheritdoc/>

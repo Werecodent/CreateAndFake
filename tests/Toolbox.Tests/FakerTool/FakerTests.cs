@@ -41,9 +41,11 @@ public sealed class FakerTests : AutoTester<Faker>
     internal static void Mock_OverridesWork()
     {
         Tools.Faker.Mock<DataHolderSample>().Assert().IsNotNull();
+        Tools.Faker.Mock<DataHolderSample>(opt => opt).Assert().IsNotNull();
         Tools.Faker.Mock<DataHolderSample>([]).Assert().IsNotNull();
         Tools.Faker.Mock<DataHolderSample>([], null).Assert().IsNotNull();
         Tools.Faker.Mock(typeof(DataHolderSample)).Assert().IsNotNull();
+        Tools.Faker.Mock(typeof(DataHolderSample), opt => opt).Assert().IsNotNull();
         Tools.Faker.Mock(typeof(DataHolderSample), []).Assert().IsNotNull();
         Tools.Faker.Mock(typeof(DataHolderSample), [], null).Assert().IsNotNull();
     }
@@ -60,9 +62,11 @@ public sealed class FakerTests : AutoTester<Faker>
     internal static void Stub_OverridesWork()
     {
         Tools.Faker.Stub<DataHolderSample>().Assert().IsNotNull();
+        Tools.Faker.Stub<DataHolderSample>(opt => opt).Assert().IsNotNull();
         Tools.Faker.Stub<DataHolderSample>([]).Assert().IsNotNull();
         Tools.Faker.Stub<DataHolderSample>([], null).Assert().IsNotNull();
         Tools.Faker.Stub(typeof(DataHolderSample)).Assert().IsNotNull();
+        Tools.Faker.Stub(typeof(DataHolderSample), opt => opt).Assert().IsNotNull();
         Tools.Faker.Stub(typeof(DataHolderSample), []).Assert().IsNotNull();
         Tools.Faker.Stub(typeof(DataHolderSample), [], null).Assert().IsNotNull();
     }

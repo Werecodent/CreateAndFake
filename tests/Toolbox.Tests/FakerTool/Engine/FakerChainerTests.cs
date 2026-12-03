@@ -19,4 +19,15 @@ public sealed class FakerChainerTests : AutoTester<FakerChainer>
                     typeof(ToolException),
                 ],
             };
+
+    [Theory, RandomData]
+    internal static void CreateFake_HandlesRecursionLoop([Stub] IFakerEngine engine)
+    {
+        new FakerChainer(Tools.Faker.Options, engine).CreateFake<object>([]).Assert().IsNotNull();
+
+        new FakerChainer(Tools.Faker.Options, engine)
+            .CreateFake(typeof(object), [])
+            .Assert()
+            .IsNotNull();
+    }
 }
