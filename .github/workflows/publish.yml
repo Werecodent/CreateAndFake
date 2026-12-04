@@ -2,7 +2,8 @@ name: Publish
 
 on:
   release:
-    types: [published]
+    types: [ published ]
+  workflow_dispatch:
 
 permissions:
   id-token: write
@@ -33,7 +34,7 @@ jobs:
       id: login
       uses: nuget/login@v1
       with:
-        user: Werecodent
+        user: ${{ secrets.NUGET_USER }}
       
     - name: NuGet Publish
       run: >-
