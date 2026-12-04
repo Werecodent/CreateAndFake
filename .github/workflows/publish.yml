@@ -1,10 +1,11 @@
 name: Publish
 
 on:
-  release:
-    types: [published]
-  push:
+  pull_request:
     branches: [ main ]
+  release:
+    types: [ published ]
+  workflow_dispatch:
 
 permissions:
   id-token: write
