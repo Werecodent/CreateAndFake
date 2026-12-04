@@ -24,7 +24,7 @@ internal static class Config
     )
     {
         ArgumentGuard.ThrowIfNull(name, section);
-        return section.GetValue(name, property);
+        return section.GetValue(name, property)!;
     }
 
     /// <returns>

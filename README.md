@@ -1,9 +1,10 @@
 # <img src="docs/images/CreateAndFakeLogo.svg" height=24px title="Logo" alt="" /> Create & Fake
 
-[![[NuGet]](https://img.shields.io/nuget/v/CreateAndFake?logo=nuget)](https://www.nuget.org/packages/Werecodent.CreateAndFake.Toolbox)
+[![[NuGet]](https://img.shields.io/nuget/v/Werecodent.CreateAndFake.Toolbox?logo=nuget)](https://www.nuget.org/packages/Werecodent.CreateAndFake.Toolbox)
+[![[Documentation]](https://img.shields.io/website?url=https%3A%2F%2Fwerecodent.github.io%2FCreateAndFake&logo=githubactions&label=documentation)](https://werecodent.github.io/CreateAndFake)
 [![[Build]](https://github.com/Werecodent/CreateAndFake/actions/workflows/integration.yml/badge.svg?branch=main)](https://github.com/Werecodent/CreateAndFake/actions/workflows/integration.yml)
-[![[CodeCov Coverage]](https://codecov.io/gh/Werecodent/CreateAndFake/branch/main/graph/badge.svg)](https://codecov.io/gh/Werecodent/CreateAndFake/branch/main)
-[![[GitHub Sponsors]](https://img.shields.io/github/sponsors/Werecodent?logo=githubsponsors)](https://github.com/sponsors/Werecodent)
+[![[Coverage]](https://codecov.io/gh/Werecodent/CreateAndFake/branch/main/graph/badge.svg)](https://codecov.io/gh/Werecodent/CreateAndFake/branch/main)
+[![[Sponsors]](https://img.shields.io/github/sponsors/Werecodent?logo=githubsponsors)](https://github.com/sponsors/Werecodent)
 
 `Create & Fake` is a test support library, developed by humans, that makes robust testing easy by handling all manners of data generation, mocking, comparisons, validation and even automated requirement-based testing. Designed to handle the bulk of test setup quickly and easily so that developers can focus on the behavior to test, making tests easier to develop and maintain like so:
 

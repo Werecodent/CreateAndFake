@@ -11,7 +11,7 @@
 
   <PropertyGroup>
     <PackageId>Werecodent.CreateAndFake.Toolbox</PackageId>
-    <Description>Create &amp; Fake is a test support library, developed by humans, that makes robust testing easy by handling all manners of data generation, mocking, comparisons, validation and even automated requirement-based testing. This is the core package providing all tooling to use.</Description>
+    <Description>Core package providing all tooling to use. - Create &amp; Fake is a test support library handling data generation, mocking, comparisons, validation and automated requirement-based testing.</Description>
   </PropertyGroup>
 
   <ItemGroup>
@@ -20,9 +20,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="[2.0.0,)" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="[2.0.0,)" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="[2.0.0,)" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="[9.0.0,)" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="[9.0.0,)" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="[9.0.0,)" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)'=='netstandard2.0'">
+    <PackageReference Include="System.Reflection.Emit" Version="[4.3.0,)" />
   </ItemGroup>
 
 </Project>

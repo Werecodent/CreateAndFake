@@ -8,7 +8,6 @@
     <AnalysisMode>All</AnalysisMode>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <MinVerTagPrefix>v</MinVerTagPrefix>
-    <NoWarn>$(NoWarn);NU1510;NU1903</NoWarn>
   </PropertyGroup>
 
   <!-- Output settings. -->
