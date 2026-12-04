@@ -24,6 +24,11 @@ internal static class Subclasser
             typeof(ToolHintOptions<,>),
             $"Only subclasses of {typeof(ToolHintOptions<,>)} supported."
         },
+        { typeof(Task), $"{typeof(Task)} not supported to prevent instability." },
+        { typeof(ValueTask), $"{typeof(ValueTask)} not supported to prevent instability." },
+        { typeof(ValueTask?), $"{typeof(ValueTask?)} not supported to prevent instability." },
+        { typeof(Task<>), $"{typeof(Task<>)} not supported to prevent instability." },
+        { typeof(ValueTask<>), $"{typeof(ValueTask<>)} not supported to prevent instability." },
 #if NET11_0_OR_GREATER
         { typeof(FieldInfo), $"{typeof(FieldInfo)} itself has specific issues being faked." },
 #endif

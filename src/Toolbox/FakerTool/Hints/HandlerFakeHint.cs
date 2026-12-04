@@ -22,11 +22,6 @@ public sealed class HandlerFakeHint : IFakeHint
             Constructor = typeof(Uri).GetConstructor([typeof(string)])!,
             Args = ["C:/"],
         }),
-        new ConstructFakeHandler<Task>(_ => new FakeInitializer
-        {
-            Constructor = typeof(Task).GetConstructor([typeof(Action)])!,
-            Args = [() => { }],
-        }),
         new ConstructFakeHandler<StreamReader>(_ => new FakeInitializer
         {
             Constructor = typeof(StreamReader).GetConstructor([typeof(Stream)])!,

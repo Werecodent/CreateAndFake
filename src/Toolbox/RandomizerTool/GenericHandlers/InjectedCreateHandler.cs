@@ -1,7 +1,6 @@
 using System.Reflection;
 using Werecodent.CreateAndFake.Design;
 using Werecodent.CreateAndFake.Design.Exceptions;
-using Werecodent.CreateAndFake.Design.Types;
 using Werecodent.CreateAndFake.FakerTool;
 using Werecodent.CreateAndFake.RandomizerTool.Engine;
 
@@ -29,7 +28,7 @@ internal sealed class InjectedCreateHandler : ICreateGenericHandler
             object?[] args = new object[info.Length];
             for (int i = 0; i < args.Length; i++)
             {
-                args[i] = ShouldFake(info[i].ParameterType, randomizer)
+                args[i] = randomizer.Options.Faker.Supports(info[i].ParameterType)
                     ? randomizer.Create(typeof(Fake<>).MakeGenericType(info[i].ParameterType))
                     : randomizer.Create(info[i].ParameterType);
             }
@@ -59,21 +58,12 @@ internal sealed class InjectedCreateHandler : ICreateGenericHandler
     {
         return target
             .GetConstructors(BindingFlags.Instance | scope)
-            .GroupBy(c => c.GetParameters().Count(p => ShouldFake(p.ParameterType, randomizer)))
+            .GroupBy(c =>
+                c.GetParameters().Count(p => randomizer.Options.Faker.Supports(p.ParameterType))
+            )
             .OrderByDescending(g => g.Key)
             .FirstOrDefault()
             ?.OrderBy(c => c.GetParameters().Length)
             .FirstOrDefault();
-    }
-
-    private static bool ShouldFake(Type target, IRandomizerChainer randomizer)
-    {
-        TypeDescriber describer = TypeDescriber.For(target);
-
-        return randomizer.Options.Faker.Supports(target)
-            && !describer.Inherits<Task>()
-            && !describer.Inherits<ValueTask?>()
-            && !describer.Inherits<ValueTask>()
-            && !describer.Inherits(typeof(ValueTask<>));
     }
 }
