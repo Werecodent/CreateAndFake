@@ -11,7 +11,7 @@
 
   <PropertyGroup>
     <PackageId>Werecodent.CreateAndFake.Toolbox</PackageId>
-    <Description>Create &amp; Fake is a test support library, developed by humans, that makes robust testing easy by handling all manners of data generation, mocking, comparisons, validation and even automated requirement-based testing. This is the core package providing all tooling to use.</Description>
+    <Description>Core package providing all tooling to use. - Create &amp; Fake is a test support library handling data generation, mocking, comparisons, validation and automated requirement-based testing.</Description>
   </PropertyGroup>
 
   <ItemGroup>
