@@ -11,6 +11,7 @@ using Werecodent.CreateAndFake.Properties;
 using Werecodent.CreateAndFake.RandomizerTool;
 using Werecodent.CreateAndFake.RunnerTool;
 using Werecodent.CreateAndFake.ValuerTool;
+using ObsoleteAttribute = System.ObsoleteAttribute;
 
 namespace Werecodent.CreateAndFake.TesterTool;
 
