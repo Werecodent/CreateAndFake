@@ -3,7 +3,8 @@ name: Publish
 on:
   release:
     types: [published]
-  workflow_dispatch:
+  push:
+    branches: [ main ]
 
 permissions:
   id-token: write
