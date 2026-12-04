@@ -17,6 +17,26 @@ public sealed class HandlerFakeHint : IFakeHint
             Constructor = typeof(CultureInfo).GetConstructor([typeof(string)])!,
             Args = [CultureInfo.InvariantCulture.Name],
         }),
+        new ConstructFakeHandler<Uri>(_ => new FakeInitializer
+        {
+            Constructor = typeof(Uri).GetConstructor([typeof(string)])!,
+            Args = ["C:/"],
+        }),
+        new ConstructFakeHandler<Task>(_ => new FakeInitializer
+        {
+            Constructor = typeof(Task).GetConstructor([typeof(Action)])!,
+            Args = [() => { }],
+        }),
+        new ConstructFakeHandler<StreamReader>(_ => new FakeInitializer
+        {
+            Constructor = typeof(StreamReader).GetConstructor([typeof(Stream)])!,
+            Args = [new MemoryStream()],
+        }),
+        new ConstructFakeHandler<StreamWriter>(_ => new FakeInitializer
+        {
+            Constructor = typeof(StreamWriter).GetConstructor([typeof(Stream)])!,
+            Args = [new MemoryStream()],
+        }),
     ];
 
     private static readonly IDictionary<Type, IFakeHandler> _HandlersByType =

@@ -20,26 +20,6 @@ internal static class Subclasser
     {
         { typeof(Array), $"Cannot subclass system reserved '{nameof(Array)}' type." },
         { typeof(ObjectDisposedException), $"{typeof(ObjectDisposedException)} not allowed." },
-        { typeof(Uri), $"{typeof(Uri)} not supported without a provided constructor." },
-        { typeof(Task), $"{typeof(Task)} not supported without a provided constructor." },
-        { typeof(ValueTask), $"{typeof(ValueTask)} not supported without a provided constructor." },
-        {
-            typeof(ValueTask?),
-            $"{typeof(ValueTask?)} not supported without a provided constructor."
-        },
-        { typeof(Task<>), $"{typeof(Task<>)} not supported without a provided constructor." },
-        {
-            typeof(ValueTask<>),
-            $"{typeof(ValueTask<>)} not supported without a provided constructor."
-        },
-        {
-            typeof(StreamReader),
-            $"{typeof(StreamReader)} not supported without a provided constructor."
-        },
-        {
-            typeof(StreamWriter),
-            $"{typeof(StreamWriter)} not supported without a provided constructor."
-        },
         {
             typeof(ToolHintOptions<,>),
             $"Only subclasses of {typeof(ToolHintOptions<,>)} supported."

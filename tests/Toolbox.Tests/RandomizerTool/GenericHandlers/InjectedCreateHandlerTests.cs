@@ -2,6 +2,7 @@ using Werecodent.CreateAndFake.Design.Exceptions;
 using Werecodent.CreateAndFake.FakerTool;
 using Werecodent.CreateAndFake.RandomizerTool.GenericHandlers;
 using Werecodent.CreateAndFake.Samples.ErrorCases;
+using Werecodent.CreateAndFake.Samples.SingleValue;
 using Werecodent.CreateAndFake.Tests.FakerTool.TestSamples;
 
 namespace Werecodent.CreateAndFake.Tests.RandomizerTool.GenericHandlers;
@@ -49,5 +50,15 @@ public sealed class InjectedCreateHandlerTests() : AutoTester(typeof(InjectedCre
     {
         sample.Dummy.Value1.Assert().IsNot(0);
         sample.Dummy.Value2.Assert().IsNotNull();
+    }
+
+    [Fact]
+    internal void CreateSupported_TasksCreatable()
+    {
+        Tools.Randomizer.Create<Injected<Holder<Task>>>().Assert().IsNotNull();
+        Tools.Randomizer.Create<Injected<Holder<Task<string>>>>().Assert().IsNotNull();
+        Tools.Randomizer.Create<Injected<Holder<ValueTask>>>().Assert().IsNotNull();
+        Tools.Randomizer.Create<Injected<Holder<ValueTask?>>>().Assert().IsNotNull();
+        Tools.Randomizer.Create<Injected<Holder<ValueTask<string>>>>().Assert().IsNotNull();
     }
 }
