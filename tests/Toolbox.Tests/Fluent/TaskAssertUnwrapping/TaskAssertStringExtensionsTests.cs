@@ -49,7 +49,7 @@ public sealed class TaskAssertStringExtensionsTests : AutoTester
 
         char someChar = Tools.Gen.NextItem(data);
         char uniqueChar = Tools.Gen.NextItem(_Letters.Except(data));
-        int someCharCount = data.Count(someChar);
+        int someCharCount = data.Count(v => v == someChar);
 
         await Task.FromResult(data.Assert()).Contains(someChar);
         await Task.FromResult(data.Assert()).Contains(someChar, _mod);

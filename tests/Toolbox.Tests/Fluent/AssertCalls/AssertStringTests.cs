@@ -84,7 +84,7 @@ public sealed class AssertStringTests : AutoTester<AssertString>
     {
         char someChar = Tools.Gen.NextItem(data);
         char uniqueChar = Tools.Gen.NextItem(_Letters.Except(data));
-        int someCharCount = data.Count(someChar);
+        int someCharCount = data.Count(v => v == someChar);
 
         data.Assert().Contains(someChar);
         data.Assert().Contains(someChar, _mod);
