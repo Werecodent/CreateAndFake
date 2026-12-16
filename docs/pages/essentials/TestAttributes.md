@@ -6,13 +6,13 @@ Using a package with test attribute support is highly advised, as they enable th
 
 > ### Attachable Attributes
 >
-> * [[Cap]](<xref:Werecodent.CreateAndFake.xUnit.v3.CapAttribute>) - Create the value within a range.
-> * [[Size]](<xref:Werecodent.CreateAndFake.xUnit.v3.SizeAttribute>) - Create the collection with between min and max items.
-> * [[Stub]](<xref:Werecodent.CreateAndFake.xUnit.v3.StubAttribute>) - Create the object as a stub.
-> * [[Fake]](<xref:Werecodent.CreateAndFake.xUnit.v3.FakeAttribute>) - Create the object as a stub with random behavior.
-> * [[Copy]](<xref:Werecodent.CreateAndFake.xUnit.v3.CopyAttribute>) - Create the object as a deep clone of a previous parameter.
-> * [[Unique]](<xref:Werecodent.CreateAndFake.xUnit.v3.UniqueAttribute>) - Create the attached object sharing no identifiable data with previous parameters.
-> * [[Inject]](<xref:Werecodent.CreateAndFake.xUnit.v3.InjectAttribute>) - Create the parameter using value injection with all previous parameters.
+> - [[Cap]](<xref:Werecodent.CreateAndFake.xUnit.v3.CapAttribute>) - Create the value within a range.
+> - [[Size]](<xref:Werecodent.CreateAndFake.xUnit.v3.SizeAttribute>) - Create the collection with between min and max items.
+> - [[Stub]](<xref:Werecodent.CreateAndFake.xUnit.v3.StubAttribute>) - Create the object as a stub.
+> - [[Fake]](<xref:Werecodent.CreateAndFake.xUnit.v3.FakeAttribute>) - Create the object as a stub with random behavior.
+> - [[Copy]](<xref:Werecodent.CreateAndFake.xUnit.v3.CopyAttribute>) - Create the object as a deep clone of a previous parameter.
+> - [[Unique]](<xref:Werecodent.CreateAndFake.xUnit.v3.UniqueAttribute>) - Create the attached object sharing no identifiable data with previous parameters.
+> - [[Inject]](<xref:Werecodent.CreateAndFake.xUnit.v3.InjectAttribute>) - Create the parameter using value injection with all previous parameters.
 
 Only one attribute may be applied to each parameter. Without a parameter attribute, randomized values are created as variants so they don't equal by value.
 
@@ -105,7 +105,7 @@ Only one attribute may be applied to each parameter. Without a parameter attribu
 >     [Stub] IStorage db, [Injected] Endpoint api, Details movie)
 > {
 >     db.Find(movie.Name).SetupReturn(movie);
-> 
+>
 >     api.GetMovieDetails(movie.Name).Assert().Is(movie);
 > }
 > ```

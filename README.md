@@ -18,10 +18,10 @@
 > {
 >     // Setup fake behavior using randomized movie data (times optional).
 >     db.Find(movies[0].Name).SetupReturn(movies, Times.Once);
-> 
+>
 >     // Call code and test for expected result (api is auto-injected with db fake).
 >     api.GetDirectors(movies[0].Name, movies[0].Year).Assert().Is(movies[0].Directors);
-> 
+>
 >     // Optionally check all behavior called as expected.
 >     db.Assert().Called();
 > }
@@ -37,13 +37,13 @@ By default, all behavior works not by reference but by value even for complex ob
 > {
 >     // Randomizer uses readable values for some properties like 'FirstName'.
 >     User details = Tools.Randomizer.Create<User>();
-> 
->     // Duplicator creates deep clones. 
+>
+>     // Duplicator creates deep clones.
 >     User copy = Tools.Duplicator.Copy(details);
-> 
+>
 >     // Mutator can randomly modify objects too.
 >     details.ZipCode = Tools.Mutator.Variant(details.ZipCode);
-> 
+>
 >     // Asserter performs checks based upon value.
 >     Tools.Asserter.IsNot(details.MailingAddress, copy.MailingAddress);
 > }
@@ -63,15 +63,15 @@ A key benefit of the library is in how the tools are logically integrated with e
 
 > ### Tool List
 >
-> * `Asserter` - Verify object states and behavior.
-> * `Duplicator` - Deep clone objects.
-> * `Extractor` - Flatten the contents of objects.
-> * `Faker` - Simulate behavior via stubs/mocks.
-> * `Mutator` - Modify the state of objects or create variants.
-> * `Randomizer` - Create objects populated with random values.
-> * `Runner` - Generate method data and run them.
-> * `Tester` - Test common scenarios.
-> * `Valuer` - Compare objects by value via reflection if needed.
+> - `Asserter` - Verify object states and behavior.
+> - `Duplicator` - Deep clone objects.
+> - `Extractor` - Flatten the contents of objects.
+> - `Faker` - Simulate behavior via stubs/mocks.
+> - `Mutator` - Modify the state of objects or create variants.
+> - `Randomizer` - Create objects populated with random values.
+> - `Runner` - Generate method data and run them.
+> - `Tester` - Test common scenarios.
+> - `Valuer` - Compare objects by value via reflection if needed.
 
 ## Documentation
 
@@ -96,11 +96,11 @@ View the [license](LICENSE.txt) file for more details.
 
 ## Acknowledgments
 
-* [xUnit](https://github.com/xunit/xunit) + [NUnit](https://github.com/nunit/nunit) + [MSTest](https://github.com/microsoft/testfx): For running tests.
-* [Coverlet](https://github.com/tonerdo/coverlet) + [ReportGenerator](https://danielpalme.github.io/ReportGenerator) + [CodeCov](https://codecov.io): For test coverage.
-* [Bullseye](https://github.com/adamralph/bullseye) + [SimpleExec](https://github.com/adamralph/simple-exec) + [MinVer](https://github.com/adamralph/minver): For project building.
-* [AsyncFixer](https://github.com/semihokur/AsyncFixer) + [MissingAwaitWarning](https://github.com/ykoksen/unused-task-warning) + [Meziantou.Analyzer](https://github.com/meziantou/Meziantou.Analyzer) + [Sonar](https://github.com/SonarSource/sonar-dotnet): For code analyzers.
-* [DocFX](https://github.com/dotnet/docfx) + [Mermaid](https://github.com/mermaid-js/mermaid): For building the documentation site.
-* [CSharpier](https://github.com/belav/csharpier): For formatting code.
-* [GitHub](https://github.com): For hosting code.
-* [Microsoft](https://visualstudio.microsoft.com/vs/features/net-development): For C# and editors.
+- [xUnit](https://github.com/xunit/xunit) + [NUnit](https://github.com/nunit/nunit) + [MSTest](https://github.com/microsoft/testfx): For running tests.
+- [Coverlet](https://github.com/tonerdo/coverlet) + [ReportGenerator](https://danielpalme.github.io/ReportGenerator) + [CodeCov](https://codecov.io): For test coverage.
+- [Bullseye](https://github.com/adamralph/bullseye) + [SimpleExec](https://github.com/adamralph/simple-exec) + [MinVer](https://github.com/adamralph/minver): For project building.
+- [AsyncFixer](https://github.com/semihokur/AsyncFixer) + [MissingAwaitWarning](https://github.com/ykoksen/unused-task-warning) + [Meziantou.Analyzer](https://github.com/meziantou/Meziantou.Analyzer) + [Sonar](https://github.com/SonarSource/sonar-dotnet): For code analyzers.
+- [DocFX](https://github.com/dotnet/docfx) + [Mermaid](https://github.com/mermaid-js/mermaid): For building the documentation site.
+- [CSharpier](https://github.com/belav/csharpier) + [Prettier](https://github.com/prettier): For formatting code.
+- [GitHub](https://github.com): For hosting code.
+- [Microsoft](https://visualstudio.microsoft.com/vs/features/net-development): For C# and editors.

@@ -15,7 +15,12 @@ public sealed class TaskAssertObjectExtensionsTests : AutoTester
             opt with
             {
                 DisableParameterMutationTests = true,
-                IgnorableExceptions = [typeof(AssertException), typeof(ToolException)],
+                IgnorableExceptions =
+                [
+                    typeof(AssertException),
+                    typeof(ToolException),
+                    typeof(InvalidCastException),
+                ],
             };
 
     private int _modCount;

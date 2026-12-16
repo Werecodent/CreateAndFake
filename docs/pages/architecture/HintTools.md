@@ -2,7 +2,7 @@
 
 ## Overview
 
-A `Hint` in the framework knows how to do the `Tool` behavior for a specific <xref:System.Type> or piece of data. So anytime the framework cannot handle a specific case, a new `Hint` can be made tailored to it without disrupting the existing flow. All hint-based tools share a common architecture enforced via inheritance: 
+A `Hint` in the framework knows how to do the `Tool` behavior for a specific <xref:System.Type> or piece of data. So anytime the framework cannot handle a specific case, a new `Hint` can be made tailored to it without disrupting the existing flow. All hint-based tools share a common architecture enforced via inheritance:
 
 <xref:Werecodent.CreateAndFake.Design.Tooling>
 
@@ -58,11 +58,11 @@ classDiagram
 
 > ### Responsibilities
 >
-> * `Options` - Feature flags accessible to all.
-> * `Tool` - Handles initial setup and finalization.
-> * `Chainer` - Handles recursion.
-> * `Engine` - Handles running hints.
-> * `Hint` - Handles specific cases.
+> - `Options` - Feature flags accessible to all.
+> - `Tool` - Handles initial setup and finalization.
+> - `Chainer` - Handles recursion.
+> - `Engine` - Handles running hints.
+> - `Hint` - Handles specific cases.
 
 ## Recursion
 

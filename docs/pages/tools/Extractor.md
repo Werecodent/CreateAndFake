@@ -9,12 +9,12 @@ API Specification: <xref:Werecodent.CreateAndFake.ExtractorTool.IExtractor>
 Options: <xref:Werecodent.CreateAndFake.ExtractorTool.ExtractorOptions>
 
 > ### Important Types
-> 
-> * <xref:Werecodent.CreateAndFake.ExtractorTool.Engine.IExtractHint> - Customizes <xref:Werecodent.CreateAndFake.ExtractorTool.Extractor> behavior for a specific <xref:System.Type>.
-> * <xref:Werecodent.CreateAndFake.ExtractorTool.Engine.ExtractPriority> - Values specifying running order for dynamically loaded hints. Use to set an appropriate <xref:Werecodent.CreateAndFake.Design.Tooling.IToolHint.EnginePriority?displayProperty=nameWithType>.
-> * <xref:Werecodent.CreateAndFake.Design.Comparisons.IExtractable> - Specifies an instance can extract its own contents. <xref:System.Type> in the `Werecodent.CreateAndFake.Design` package that is suitable for code assemblies. Automatically compatible with the <xref:Werecodent.CreateAndFake.ExtractorTool.Extractor>.
-> * <xref:Werecodent.CreateAndFake.ExtractorTool.IContentMap> - Extracted content of an object.
-> * <xref:Werecodent.CreateAndFake.ExtractorTool.IAsyncContentMap> - Extracted content of an object with asynchronous context support.
+>
+> - <xref:Werecodent.CreateAndFake.ExtractorTool.Engine.IExtractHint> - Customizes <xref:Werecodent.CreateAndFake.ExtractorTool.Extractor> behavior for a specific <xref:System.Type>.
+> - <xref:Werecodent.CreateAndFake.ExtractorTool.Engine.ExtractPriority> - Values specifying running order for dynamically loaded hints. Use to set an appropriate <xref:Werecodent.CreateAndFake.Design.Tooling.IToolHint.EnginePriority?displayProperty=nameWithType>.
+> - <xref:Werecodent.CreateAndFake.Design.Comparisons.IExtractable> - Specifies an instance can extract its own contents. <xref:System.Type> in the `Werecodent.CreateAndFake.Design` package that is suitable for code assemblies. Automatically compatible with the <xref:Werecodent.CreateAndFake.ExtractorTool.Extractor>.
+> - <xref:Werecodent.CreateAndFake.ExtractorTool.IContentMap> - Extracted content of an object.
+> - <xref:Werecodent.CreateAndFake.ExtractorTool.IAsyncContentMap> - Extracted content of an object with asynchronous context support.
 
 As a hint based tool, <xref:Werecodent.CreateAndFake.ExtractorTool.Extractor> behavior is customizable via implementing an <xref:Werecodent.CreateAndFake.ExtractorTool.Engine.IExtractHint> class. With the default configuration, all found hints in the test assembly are loaded into the tool.
 

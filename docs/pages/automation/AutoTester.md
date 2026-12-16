@@ -21,7 +21,7 @@ It's that simple. If only the base framework is being used, create your own `Aut
 To tweak the options used for the tests, override the <xref:Werecodent.CreateAndFake.TesterTool.BaseAutoTester.OptionConfiguration?displayProperty=nameWithType> like so:
 
 > ```csharp
-> protected override Func<TesterOptions, TesterOptions> OptionConfiguration { get; } = 
+> protected override Func<TesterOptions, TesterOptions> OptionConfiguration { get; } =
 >     opt => opt with
 >     {
 >         DisableParameterMutationTests = true,
