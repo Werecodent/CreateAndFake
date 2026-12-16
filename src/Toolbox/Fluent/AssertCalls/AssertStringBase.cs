@@ -17,6 +17,27 @@ public abstract class AssertStringBase<T>(IAsserter asserter, string? text)
     protected string? Text { get; } = text;
 
     /// <returns><inheritdoc cref="AssertObjectBase{T}.ToChainer" path="/returns"/></returns>
+    /// <inheritdoc cref="IAsserterString.Contains(int,string,string,string)"/>
+    public virtual AssertChainer<T> Contains(int count, string content, string? details = null)
+    {
+        Asserter.Contains(count, content, Text, details);
+        return ToChainer();
+    }
+
+    /// <returns><inheritdoc cref="AssertObjectBase{T}.ToChainer" path="/returns"/></returns>
+    /// <inheritdoc cref="IAsserterString.Contains(int,string,string,AsserterMod,string)"/>
+    public virtual AssertChainer<T> Contains(
+        int count,
+        string content,
+        AsserterMod? optionConfiguration,
+        string? details = null
+    )
+    {
+        Asserter.Contains(count, content, Text, optionConfiguration, details);
+        return ToChainer();
+    }
+
+    /// <returns><inheritdoc cref="AssertObjectBase{T}.ToChainer" path="/returns"/></returns>
     /// <inheritdoc cref="IAsserterString.Contains(string,string,string)"/>
     public virtual AssertChainer<T> Contains(string content, string? details = null)
     {

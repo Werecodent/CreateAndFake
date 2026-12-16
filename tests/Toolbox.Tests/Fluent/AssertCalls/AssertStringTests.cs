@@ -84,18 +84,25 @@ public sealed class AssertStringTests : AutoTester<AssertString>
     {
         char someChar = Tools.Gen.NextItem(data);
         char uniqueChar = Tools.Gen.NextItem(_Letters.Except(data));
+        int someCharCount = data.Count(someChar);
 
         data.Assert().Contains(someChar);
         data.Assert().Contains(someChar, _mod);
         data.Assert().Contains(someChar.ToString());
         data.Assert().Contains(someChar.ToString(), _mod);
+        data.Assert().Contains(someCharCount, someChar.ToString());
+        data.Assert().Contains(someCharCount, someChar.ToString(), _mod);
         data.Assert(d => d.Assert().Contains(uniqueChar)).Throws<AssertException>();
         data.Assert(d => d.Assert().Contains(uniqueChar, _mod)).Throws<AssertException>();
         data.Assert(d => d.Assert().Contains(uniqueChar.ToString())).Throws<AssertException>();
         data.Assert(d => d.Assert().Contains(uniqueChar.ToString(), _mod))
             .Throws<AssertException>();
+        data.Assert(d => d.Assert().Contains(someCharCount + 1, someChar.ToString()))
+            .Throws<AssertException>();
+        data.Assert(d => d.Assert().Contains(someCharCount - 1, someChar.ToString(), _mod))
+            .Throws<AssertException>();
 
-        _modCount.Assert().Is(4);
+        _modCount.Assert().Is(6);
     }
 
     [Theory, RandomData]

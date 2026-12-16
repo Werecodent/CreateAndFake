@@ -9,6 +9,40 @@ namespace Werecodent.CreateAndFake.Fluent;
 /// <summary>Provides fluent assertions.</summary>
 public static class TaskAssertStringExtensions
 {
+    /// <inheritdoc cref="AssertStringBase{T}.Contains(int,string,string)"/>
+    /// <param name="origin">Assert provider in asynchronous context.</param>
+    public static async Task<AssertChainer<T>> Contains<T>(
+        this Task<T> origin,
+        int count,
+        string content,
+        string? details = null
+    )
+        where T : AssertStringBase<T>
+    {
+        ArgumentGuard.ThrowIfNull(origin);
+        return (await origin.ConfigureAwait(false)).Contains(count, content, details);
+    }
+
+    /// <inheritdoc cref="AssertStringBase{T}.Contains(int,string,AsserterMod,string)"/>
+    /// <param name="origin">Assert provider in asynchronous context.</param>
+    public static async Task<AssertChainer<T>> Contains<T>(
+        this Task<T> origin,
+        int count,
+        string content,
+        AsserterMod? optionConfiguration,
+        string? details = null
+    )
+        where T : AssertStringBase<T>
+    {
+        ArgumentGuard.ThrowIfNull(origin);
+        return (await origin.ConfigureAwait(false)).Contains(
+            count,
+            content,
+            optionConfiguration,
+            details
+        );
+    }
+
     /// <inheritdoc cref="AssertStringBase{T}.Contains(string,string)"/>
     /// <param name="origin">Assert provider in asynchronous context.</param>
     public static async Task<AssertChainer<T>> Contains<T>(

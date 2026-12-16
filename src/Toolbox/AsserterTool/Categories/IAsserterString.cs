@@ -3,6 +3,30 @@ namespace Werecodent.CreateAndFake.AsserterTool.Categories;
 /// <summary>Handles common string test scenarios.</summary>
 public interface IAsserterString
 {
+    /// <inheritdoc cref="Contains(int,string,string,AsserterMod,string)"/>
+    void Contains(int count, string content, string? text, string? details = null);
+
+    /// <summary>
+    ///     Verifies the <c>text</c> contains <paramref name="count"/>
+    ///     instances of the given <paramref name="content"/>.
+    /// </summary>
+    /// <param name="count">Expected number of <paramref name="content"/> instances.</param>
+    /// <param name="content">Text to count instances of.</param>
+    /// <param name="text">Instance to test.</param>
+    /// <remarks>
+    ///     Important relevant options: <list type="bullet">
+    ///         <item><see cref="AsserterOptions.ComparisonModeForStringAsserts"/></item>
+    ///     </list>
+    /// </remarks>
+    /// <inheritdoc cref="IAsserterObject.Is(object,object,AsserterMod,string)"/>
+    void Contains(
+        int count,
+        string content,
+        string? text,
+        AsserterMod? optionConfiguration,
+        string? details = null
+    );
+
     /// <inheritdoc cref="Contains(string,string,AsserterMod,string)"/>
     void Contains(string content, string? text, string? details = null);
 

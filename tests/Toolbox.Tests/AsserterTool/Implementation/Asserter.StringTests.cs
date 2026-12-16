@@ -4,6 +4,19 @@ namespace Werecodent.CreateAndFake.Tests.AsserterTool.Implementation;
 
 public static class AsserterStringTests
 {
+    [Fact]
+    internal static void Contains_CountsRepeats()
+    {
+        "bbb".Assert().Contains(2, "bb");
+    }
+
+    [Fact]
+    internal static void Contains_EmptySafe()
+    {
+        "".Assert().Contains(0, "a");
+        "a".Assert().Contains(1, "");
+    }
+
     [Theory, RandomData]
     internal static void Contains_UsingSubstring(ICollection<string> sample)
     {
