@@ -9,9 +9,9 @@ API Specification: <xref:Werecodent.CreateAndFake.RandomizerTool.IRandomizer>
 Options: <xref:Werecodent.CreateAndFake.RandomizerTool.RandomizerOptions>
 
 > ### Important Types
-> 
-> * <xref:Werecodent.CreateAndFake.RandomizerTool.Engine.ICreateHint> - Customizes <xref:Werecodent.CreateAndFake.RandomizerTool.Randomizer> behavior for a specific <xref:System.Type>.
-> * <xref:Werecodent.CreateAndFake.RandomizerTool.Engine.CreatePriority> - Values specifying running order for dynamically loaded hints. Use to set an appropriate <xref:Werecodent.CreateAndFake.Design.Tooling.IToolHint.EnginePriority?displayProperty=nameWithType>.
+>
+> - <xref:Werecodent.CreateAndFake.RandomizerTool.Engine.ICreateHint> - Customizes <xref:Werecodent.CreateAndFake.RandomizerTool.Randomizer> behavior for a specific <xref:System.Type>.
+> - <xref:Werecodent.CreateAndFake.RandomizerTool.Engine.CreatePriority> - Values specifying running order for dynamically loaded hints. Use to set an appropriate <xref:Werecodent.CreateAndFake.Design.Tooling.IToolHint.EnginePriority?displayProperty=nameWithType>.
 
 As a hint based tool, <xref:Werecodent.CreateAndFake.RandomizerTool.Randomizer> behavior is customizable via implementing an <xref:Werecodent.CreateAndFake.RandomizerTool.Engine.ICreateHint> class. With the default configuration, all found hints in the test assembly are loaded into the tool.
 
@@ -30,8 +30,8 @@ Typically, many tests will verify behavior based upon specific values. Randomizi
 >     npc.Position = null;
 >
 >     Tools.Asserter.Throws<ArgumentNullException>(() => npc.GetX());
->}
->```
+> }
+> ```
 
 > [!TIP]
 > When provided with a <xref:Werecodent.CreateAndFake.Design.Randomization.SeededRandom> untouched by parallelism, results will be deterministic and repeatable with same starting seed. This can be used to consistently replicate issues or behavior.

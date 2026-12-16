@@ -20,6 +20,13 @@
     <IsTestProject>false</IsTestProject>
   </PropertyGroup>
 
+  <!-- Source Link settings. -->
+  <PropertyGroup>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
   <!-- Package settings. -->
   <PropertyGroup>
     <Authors>Werecodent;CreateAndFake Contributors</Authors>

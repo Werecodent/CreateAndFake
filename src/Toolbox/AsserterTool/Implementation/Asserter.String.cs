@@ -1,10 +1,57 @@
 using Werecodent.CreateAndFake.AsserterTool.Categories;
+using Werecodent.CreateAndFake.Design;
 
 namespace Werecodent.CreateAndFake.AsserterTool;
 
 /// <inheritdoc cref="IAsserter"/>
 public partial class Asserter : IAsserterString
 {
+    /// <inheritdoc/>
+    public virtual void Contains(int count, string content, string? text, string? details = null)
+    {
+        Contains(count, content, text, Unconfigured, details);
+    }
+
+    /// <inheritdoc/>
+    public virtual void Contains(
+        int count,
+        string content,
+        string? text,
+        AsserterMod? optionConfiguration,
+        string? details = null
+    )
+    {
+        AsserterOptions localOptions = ApplyConfiguration(optionConfiguration);
+
+        int found = 0;
+        int position = 0;
+
+        for (int i = 0; text != null && position < text.Length; i++)
+        {
+            ArgumentGuard.ThrowUponIterationLimit(i, localOptions.Design.IterationLimit);
+
+            position = text.IndexOf(content, position, localOptions.ComparisonModeForStringAsserts);
+
+            if (position == -1)
+            {
+                break;
+            }
+
+            found++;
+            position++;
+        }
+
+        if (count != found)
+        {
+            throw new AssertException(
+                $"Expected '{count}' instances of '{content}', but was '{found}'.",
+                details,
+                localOptions.Gen.InitialSeed,
+                text
+            );
+        }
+    }
+
     /// <inheritdoc/>
     public virtual void Contains(string content, string? text, string? details = null)
     {
@@ -48,16 +95,7 @@ public partial class Asserter : IAsserterString
         string? details = null
     )
     {
-        AsserterOptions localOptions = ApplyConfiguration(optionConfiguration);
-        if (text?.IndexOf(content, localOptions.ComparisonModeForStringAsserts) >= 0)
-        {
-            throw new AssertException(
-                $"Text contained '{content}'.",
-                details,
-                localOptions.Gen.InitialSeed,
-                text
-            );
-        }
+        Contains(0, content, text, optionConfiguration, details);
     }
 
     /// <inheritdoc/>

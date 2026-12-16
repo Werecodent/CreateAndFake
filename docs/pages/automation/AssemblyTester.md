@@ -46,12 +46,12 @@ Enforces every <xref:System.Type> in the <xref:Werecodent.CreateAndFake.TesterTo
 
 Enforces every test method starts with an appropriate `{target}_` prefix. Disable if this behavior is not wanted (toggling <xref:Werecodent.CreateAndFake.TesterTool.TesterOptions.RequirePrefixInTestName?displayProperty=nameWithType> will only enforce if `_` is present). Valid targets are:
 
-> * Name of the code class
-> * Name of the code assembly
-> * Name of the test assembly
-> * "Tester"
-> * "New"
-> * <xref:Werecodent.CreateAndFake.TesterTool.TesterOptions.AllowedTestNamePrefixes?displayProperty=nameWithType>
+> - Name of the code class
+> - Name of the code assembly
+> - Name of the test assembly
+> - "Tester"
+> - "New"
+> - <xref:Werecodent.CreateAndFake.TesterTool.TesterOptions.AllowedTestNamePrefixes?displayProperty=nameWithType>
 
 ### - Tester_VerifyAllToStrings()
 

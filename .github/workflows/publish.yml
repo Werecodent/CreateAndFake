@@ -2,7 +2,7 @@ name: Publish
 
 on:
   release:
-    types: [ published ]
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -14,30 +14,30 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-    - name: Checkout
-      uses: actions/checkout@v6
-      with:
-        fetch-depth: 0 # All history to ensure proper tagging.
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # All history to ensure proper tagging.
 
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v5
-      with:
-        dotnet-version: | 
-          11.0.x
-          10.0.x
-          9.0.x
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            11.0.x
+            10.0.x
+            9.0.x
 
-    - name: Build & Pack
-      run: ./build/run.sh pack
-        
-    - name: NuGet Login
-      id: login
-      uses: nuget/login@v1
-      with:
-        user: ${{ secrets.NUGET_USER }}
-      
-    - name: NuGet Publish
-      run: >-
-        dotnet nuget push ./artifacts/releases/*.nupkg
-        --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
-        --source https://api.nuget.org/v3/index.json
+      - name: Build & Pack
+        run: ./build/run.sh pack
+
+      - name: NuGet Login
+        id: login
+        uses: nuget/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: NuGet Publish
+        run: >-
+          dotnet nuget push ./artifacts/releases/*.nupkg
+          --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
+          --source https://api.nuget.org/v3/index.json

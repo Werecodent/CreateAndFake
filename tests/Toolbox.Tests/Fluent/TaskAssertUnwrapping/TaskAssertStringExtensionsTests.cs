@@ -49,11 +49,14 @@ public sealed class TaskAssertStringExtensionsTests : AutoTester
 
         char someChar = Tools.Gen.NextItem(data);
         char uniqueChar = Tools.Gen.NextItem(_Letters.Except(data));
+        int someCharCount = data.Count(v => v == someChar);
 
         await Task.FromResult(data.Assert()).Contains(someChar);
         await Task.FromResult(data.Assert()).Contains(someChar, _mod);
         await Task.FromResult(data.Assert()).Contains(someChar.ToString());
         await Task.FromResult(data.Assert()).Contains(someChar.ToString(), _mod);
+        await Task.FromResult(data.Assert()).Contains(someCharCount, someChar.ToString());
+        await Task.FromResult(data.Assert()).Contains(someCharCount, someChar.ToString(), _mod);
         await Task.FromResult(data.Assert())
             .Contains(uniqueChar)
             .Assert()
@@ -70,8 +73,16 @@ public sealed class TaskAssertStringExtensionsTests : AutoTester
             .Contains(uniqueChar.ToString(), _mod)
             .Assert()
             .ThrowsAsync<AssertException>(canceler);
+        await Task.FromResult(data.Assert())
+            .Contains(someCharCount + 1, someChar.ToString())
+            .Assert()
+            .ThrowsAsync<AssertException>(canceler);
+        await Task.FromResult(data.Assert())
+            .Contains(someCharCount - 1, someChar.ToString(), _mod)
+            .Assert()
+            .ThrowsAsync<AssertException>(canceler);
 
-        _modCount.Assert().Is(4);
+        _modCount.Assert().Is(6);
     }
 
     [Theory, RandomData]
